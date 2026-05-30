@@ -164,6 +164,26 @@
             text-align: left; 
         }
         .other-answers ul { margin: 5px 0 0 20px; padding: 0; color: #f1f5f9; }
+
+        .review-container {
+    margin-top: 30px;
+    text-align: left;
+    background-color: #0f172a;
+    border-radius: 12px;
+    padding: 20px;
+    max-height: 400px;
+    overflow-y: auto; /* 10問分綺麗にスクロールできるようにしますわ */
+    border: 1px solid #1e293b;
+}
+.review-item {
+    padding: 12px 0;
+    border-bottom: 1px solid #1e293b;
+    font-size: 14px;
+}
+.review-item:last-child { border-bottom: none; }
+.review-q { color: #94a3b8; font-weight: bold; margin-bottom: 4px; }
+.review-a { display: flex; gap: 15px; margin-top: 4px; }
+
     </style>
 </head>
 <body>
@@ -1157,9 +1177,11 @@ let score = 0;
 let combo = 0;
 let gameState = "TOP"; 
 let selectedMode = "ALL"; 
+let quizHistory = [];
 
 function showTopScreen() {
     gameState = "TOP";
+    selectedMode = "ALL";
     const gameBox = document.getElementById("game-box");
     gameBox.className = "quiz-container";
     
@@ -1234,6 +1256,7 @@ function initGame() {
     currentQuestionIndex = 0;
     score = 0;
     combo = 0;
+    quizHistory = [];
     showQuestion();
 }
 
@@ -1291,7 +1314,8 @@ function checkAnswer() {
             .replace(/髙/g, "高")
             .replace(/﨑/g, "崎")
             .replace(/[齋齋齊]/g, "斎")
-            .replace(/[斉齊]/g, "斎");
+            .replace(/[斉齊]/g, "斎")
+            .replace(/[邊邉辺部]/g, "辺");
     }
 
     const normalizedInput = normalizeName(inputName);
@@ -1331,6 +1355,7 @@ function checkAnswer() {
         combo++;
         resultMsg.innerHTML = `<span style="color:#4ade80; font-size:24px;">ナイスバッティング！正解です！</span><br><br>あなたの答えた <b>【${playerSelectedCorrect.team}】${playerSelectedCorrect.name}</b> 選手で大正解です！<br>${answerInfoHTML}`;
         score++;
+        quizHistory.push({ career: currentQuiz.career, userInput: inputName, isCorrect: true, correctAns: allCorrectPlayers });
     } else {
         combo = 0;
         // 縛り球団以外の選手を答えて弾かれた場合の、マニア向けのちょっと意地悪なツッコミメッセージ演出
@@ -1342,6 +1367,7 @@ function checkAnswer() {
         }
         
         resultMsg.innerHTML = `${failReason}<br><br>${answerInfoHTML}`;
+        quizHistory.push({ career: currentQuiz.career, userInput: "わかりません", isCorrect: false, correctAns: allCorrectPlayers });
     }
 
     showNextButton();
@@ -1395,9 +1421,32 @@ function showResult() {
     const text = `プロ野球選手 経歴クイズで【${score}問 / ${quizList.length}問】正解しました！\n#プロ野球選手経歴クイズ\n`;
     const encodedText = encodeURIComponent(text);
     
+    // ★10問分の成績表HTMLを自動生成いたしますわ！
+    let historyHTML = `<div class="review-container"><p style="margin:0 0 10px 0; font-weight:bold; color:#38bdf8; text-align:center;">📊 今回の10問の成績表</p>`;
+    
+    quizHistory.forEach((h, idx) => {
+        const statusBadge = h.isCorrect ? `<span style="color:#4ade80;">【正解】</span>` : `<span style="color:#f87171;">【不正解】</span>`;
+        const cleanCareer = h.career.filter(c => c && c.trim() !== "").join(" ～ ");
+        const correctNames = h.correctAns.map(p => `【${p.team}】${p.name}`).join(", ");
+        
+        historyHTML += `
+            <div class="review-item">
+                <div class="review-q">第 ${idx + 1} 問 ${statusBadge} ${cleanCareer}</div>
+                <div class="review-a">
+                    <div>あなたの解答: <span style="color:${h.isCorrect ? '#4ade80' : '#f87171'}">${h.userInput}</span></div>
+                    <div>正解の選手: <span style="color:#38bdf8">${correctNames}</span></div>
+                </div>
+            </div>
+        `;
+    });
+    historyHTML += `</div>`;
+    
+    // 生成した成績表をリザルト画面にドッキング！
     gameBox.innerHTML = `
         <h1>GAME OVER</h1>
         <div class="score-board">TOTAL SCORE: ${score} / ${quizList.length} 点</div>
+        
+        ${historyHTML}
         <br>
         <a class="share-btn" href="https://twitter.com/share?text=${encodedText}" target="_blank">結果をXでシェアする</a>
         <br><br>
