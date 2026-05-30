@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>プロ野球選手 経歴クイズ（12球団完全版）</title>
+    <style>
+        body { 
+            font-family: 'Helvetica Neue', Arial, sans-serif; 
+            text-align: center; 
+            background-color: #121824; 
+            padding: 30px; 
+            color: #e2e8f0;
+            margin: 0;
+        }
+        .quiz-container { 
+            border: 2px solid #1e293b; 
+            padding: 35px; 
+            display: inline-block; 
+            background-color: #1e293b; 
+            border-radius: 16px; 
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5); 
+            min-width: 400px; 
+            max-width: 650px;
+            transition: all 0.3s ease;
+        }
+        
+        /* 12球団固有ネオンカラー枠線演出 */
+        .bg-巨人           { border-color: #ff6b00; box-shadow: 0 0 20px rgba(255,107,0,0.3); }
+        .bg-阪神           { border-color: #ffcc00; box-shadow: 0 0 20px rgba(255,204,0,0.3); }
+        .bg-広島           { border-color: #ff1a1a; box-shadow: 0 0 20px rgba(255,26,26,0.3); }
+        .bg-DeNA           { border-color: #00aaee; box-shadow: 0 0 20px rgba(0,170,238,0.3); }
+        .bg-ヤクルト       { border-color: #00ff66; box-shadow: 0 0 20px rgba(0,255,102,0.3); }
+        .bg-中日           { border-color: #0044cc; box-shadow: 0 0 20px rgba(0,68,204,0.3); }
+        .bg-ソフトバンク   { border-color: #fadb14; box-shadow: 0 0 20px rgba(250,219,20,0.3); }
+        .bg-日本ハム       { border-color: #00a3af; box-shadow: 0 0 20px rgba(0,163,175,0.3); }
+        .bg-オリックス     { border-color: #b3a25d; box-shadow: 0 0 20px rgba(179,162,93,0.3); }
+        .bg-ロッテ         { border-color: #ffffff; box-shadow: 0 0 20px rgba(255,255,255,0.2); }
+        .bg-楽天           { border-color: #870011; box-shadow: 0 0 20px rgba(135,0,17,0.4); }
+        .bg-西武           { border-color: #132b4f; box-shadow: 0 0 20px rgba(19,43,79,0.5); }
+        
+        h2 { color: #94a3b8; font-size: 16px; letter-spacing: 1px; }
+        h1 { font-size: 32px; color: #f8fafc; margin: 10px 0; }
+        
+        .title-sub { font-size: 18px; color: #38bdf8; letter-spacing: 4px; font-weight: bold; margin-bottom: 5px; }
+        .title-main { font-size: 38px; color: #ffffff; letter-spacing: 2px; margin: 0 0 30px 0; font-weight: 900; }
+        
+        .mode-selection {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .game-description {
+            background-color: #0f172a;
+            border: 1px solid #1e293b;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            font-size: 14px;
+            color: #94a3b8;
+            line-height: 1.6;
+            text-align: left;
+        }
+.game-description ul { margin: 5px 0 0 20px; padding: 0; }
+.game-description li { margin-bottom: 4px; }
+        
+        .cyber-select {
+            background-color: #0f172a;
+            color: #38bdf8;
+            border: 2px solid #334155;
+            padding: 10px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+            outline: none;
+            width: 260px;
+            text-align: center;
+        }
+        .cyber-select:focus { border-color: #38bdf8; }
+        
+        .career-box {
+            background-color: #0f172a;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            font-size: 20px;
+            color: #38bdf8;
+            font-weight: bold;
+            border-left: 5px solid #38bdf8;
+        }
+        
+        .input-area { margin-top: 25px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
+        input { 
+            width: 60%; 
+            font-size: 16px; 
+            padding: 12px; 
+            border: 2px solid #334155; 
+            background-color: #0f172a; 
+            color: white; 
+            border-radius: 8px;
+        }
+        input:focus { outline: none; border-color: #38bdf8; }
+        
+        button { 
+            font-size: 16px; 
+            padding: 12px 32px; 
+            background-color: #38bdf8; 
+            color: #0f172a; 
+            border: none; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-weight: bold; 
+            box-shadow: 0 4px 14px rgba(56, 189, 248, 0.4);
+            transition: all 0.2s ease;
+        }
+        button:hover { background-color: #7dd3fc; transform: translateY(-1px); }
+        
+        .start-btn {
+            font-size: 22px;
+            padding: 15px 60px;
+            background: linear-gradient(135deg, #38bdf8, #0ea5e9);
+            color: white;
+            letter-spacing: 2px;
+        }
+        .start-btn:hover { background: linear-gradient(135deg, #7dd3fc, #38bdf8); box-shadow: 0 6px 20px rgba(56, 189, 248, 0.6); }
+
+        .giveup-btn { background-color: #475569; color: #cbd5e1; box-shadow: none; }
+        .giveup-btn:hover { background-color: #64748b; color: #ffffff; }
+
+        .back-top-btn { background-color: #1e293b; color: #64748b; border: 1px solid #334155; box-shadow: none; }
+        .back-top-btn:hover { background-color: #334155; color: #94a3b8; }
+        
+        #result-message { margin-top: 20px; font-weight: bold; font-size: 18px; line-height: 1.6; }
+        
+        .combo-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #f59e0b, #ef4444);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+        
+        .score-board { font-size: 24px; color: #4ade80; font-weight: bold; margin-top: 20px; }
+        .share-btn { display: inline-block; margin-top: 20px; padding: 12px 24px; background-color: #1da1f2; color: white; text-decoration: none; border-radius: 8px; font-weight: bold; box-shadow: none; }
+        .next-btn { margin-top: 25px; background-color: #22c55e; font-size: 18px; padding: 12px 24px; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4); }
+        .next-btn:hover { background-color: #4ade80; }
+        
+        .other-answers { 
+            margin-top: 20px; 
+            padding: 15px; 
+            background-color: #0f172a; 
+            border-radius: 8px; 
+            font-size: 15px; 
+            color: #94a3b8; 
+            font-weight: normal; 
+            text-align: left; 
+        }
+        .other-answers ul { margin: 5px 0 0 20px; padding: 0; color: #f1f5f9; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container" id="game-box">
+    </div>
+
+<script>
+// 【12球団対応完全データベース領域】
+const playerDatabase = [
+    { name: "田中将大", team: "巨人", career: ["駒大苫小牧高"] },
+    { name: "大勢", team: "巨人", career: ["西脇工","関西国際大"] },
+    { name: "西舘勇陽", team: "巨人", career: ["花巻東高","中央大"] },
+    { name: "山﨑伊織", team: "巨人", career: ["明石商","東海大"] },
+    { name: "戸郷翔征", team: "巨人", career: ["聖心ウルスラ学園高"] },
+    { name: "竹丸和幸", team: "巨人", career: ["崇徳高","城西大","鷺宮製作所"] },
+    { name: "田和廉", team: "巨人", career: ["早稲田実","早稲田大"] },
+    { name: "赤星優志", team: "巨人", career: ["日大鶴ヶ丘高","日本大"] },
+    { name: "山城京平", team: "巨人", career: ["興南高","亜細亜大"] },
+    { name: "中川皓太", team: "巨人", career: ["広島・山陽高","東海大"] },
+    { name: "則本昂大", team: "巨人", career: ["滋賀・八幡商","三重中京大"] },
+    { name: "田中瑛斗", team: "巨人", career: ["柳ヶ浦高"] },
+    { name: "又木鉄平", team: "巨人", career: ["日川高","東京情報大","日本生命"] },
+    { name: "森田駿哉", team: "巨人", career: ["富山商","法政大","ホンダ鈴鹿"] },
+    { name: "高梨雄平", team: "巨人", career: ["川越東高","早稲田大","JX","ENEOS"] },
+    { name: "松浦慶斗", team: "巨人", career: ["大阪桐蔭高"] },
+    { name: "北浦竜次", team: "巨人", career: ["白鴎大足利高"] },
+    { name: "宮原駿介", team: "巨人", career: ["静岡学園高","東海大静岡キャンパス"] },
+    { name: "船迫大雅", team: "巨人", career: ["聖光学院高","東日本国際大","西濃運輸"] },
+    { name: "横川凱", team: "巨人", career: ["大阪桐蔭高"] },
+    { name: "泉圭輔", team: "巨人", career: ["金沢西高","金沢星稜大"] },
+    { name: "山田龍聖", team: "巨人", career: ["高岡商","JR東日本"] },
+    { name: "石川達也", team: "巨人", career: ["横浜高","法政大"] },
+    { name: "平内龍太", team: "巨人", career: ["神戸国際大付高","亜細亜大"] },
+    { name: "堀田賢慎", team: "巨人", career: ["青森山田高"] },
+    { name: "井上温大", team: "巨人", career: ["前橋商"] },
+    { name: "甲斐拓也", team: "巨人", career: ["楊志館高"] },
+    { name: "小林誠司", team: "巨人", career: ["広陵高","同志社大","日本生命"] },
+    { name: "大城卓三", team: "巨人", career: ["東海大相模高","東海大","NTT西日本"] },
+    { name: "岸田行倫", team: "巨人", career: ["報徳学園高","大阪ガス"] },
+    { name: "郡拓也", team: "巨人", career: ["帝京高"] },
+    { name: "山瀬慎之助", team: "巨人", career: ["星稜高"] },
+    { name: "湯浅大", team: "巨人", career: ["高崎健康福祉大高崎高"] },
+    { name: "増田大輝", team: "巨人", career: ["小松島高","四国・徳島"] },
+    { name: "吉川尚輝", team: "巨人", career: ["岐阜・中京高","中京学院大"] },
+    { name: "門脇誠", team: "巨人", career: ["創価高","創価大"] },
+    { name: "坂本勇人", team: "巨人", career: ["光星学院高"] },
+    { name: "石塚裕惺", team: "巨人", career: ["花咲徳栄高"] },
+    { name: "浦田俊輔", team: "巨人", career: ["長崎・海星高","九州産業大"] },
+    { name: "小濱佑斗", team: "巨人", career: ["中部商","沖縄電力"] },
+    { name: "泉口友汰", team: "巨人", career: ["大阪桐蔭高","青山学院大","NTT西日本"] },
+    { name: "リチャード", team: "巨人", career: ["沖縄尚学高"] },
+    { name: "荒巻悠", team: "巨人", career: ["祐誠高","上武大"] },
+    { name: "増田陸", team: "巨人", career: ["明秀学園日立高"] },
+    { name: "宇都宮葵星", team: "巨人", career: ["松山工","四国・愛媛"] },
+    { name: "平山功太", team: "巨人", career: ["瀬戸内高","ベイサイド・千葉"] },
+    { name: "藤井健翔", team: "巨人", career: ["浦和学院高"] },
+    { name: "丸佳浩", team: "巨人", career: ["千葉経大付高"] },
+    { name: "松本剛", team: "巨人", career: ["帝京高"] },
+    { name: "萩尾匡也", team: "巨人", career: ["文徳高","慶応大"] },
+    { name: "岡田悠希", team: "巨人", career: ["龍谷大平安高","法政大"] },
+    { name: "皆川岳飛", team: "巨人", career: ["前橋育英高","中央大"] },
+    { name: "中山礼都", team: "巨人", career: ["中京大中京高"] },
+    { name: "佐々木俊輔", team: "巨人", career: ["帝京高","東洋大","日立製作所"] },
+    { name: "浅野翔吾", team: "巨人", career: ["高松商"] },
+    { name: "若林楽人", team: "巨人", career: ["駒大苫小牧高","駒沢大"] },
+    { name: "三塚琉生", team: "巨人", career: ["桐生第一高"] },
+    { name: "冨重英二郎", team: "巨人", career: ["東海大相模高","国際武道大","バイタルネット","BC・神奈川"] },
+    { name: "林燦", team: "巨人", career: ["広陵高","立正大"] },
+    { name: "堀江正太郎", team: "巨人", career: ["文星芸大付高"] },
+    { name: "鈴木圭晋", team: "巨人", career: ["横浜創学館高"] },
+    { name: "千葉隆広", team: "巨人", career: ["旭川明成高"] },
+    { name: "木下幹也", team: "巨人", career: ["横浜高"] },
+    { name: "園田純規", team: "巨人", career: ["福岡工大城東高"] },
+    { name: "松井颯", team: "巨人", career: ["花咲徳栄高","明星大"] },
+    { name: "田村朋輝", team: "巨人", career: ["酒田南高"] },
+    { name: "吉村優聖歩", team: "巨人", career: ["明徳義塾高"] },
+    { name: "富田龍", team: "巨人", career: ["志度高","四国学院大"] },
+    { name: "西川歩", team: "巨人", career: ["山村学園高"] },
+    { name: "吹田志道", team: "巨人", career: ["弘前学院聖愛高"] },
+    { name: "森本哲星", team: "巨人", career: ["市立船橋高"] },
+    { name: "河野優作", team: "巨人", career: ["創志学園高","愛知学院大"] },
+    { name: "板東湧梧", team: "巨人", career: ["鳴門高","JR東日本"] },
+    { name: "花田侑樹", team: "巨人", career: ["広島新庄高"] },
+    { name: "代木大和", team: "巨人", career: ["明徳義塾高"] },
+    { name: "石田隼都", team: "巨人", career: ["東海大相模高"] },
+    { name: "石田充冴", team: "巨人", career: ["北星学園大付高"] },
+    { name: "京本眞", team: "巨人", career: ["明豊高"] },
+    { name: "松井蓮太朗", team: "巨人", career: ["豊橋中央高"] },
+    { name: "喜多隆介", team: "巨人", career: ["小松大谷高","京都先端科学大"] },
+    { name: "亀田啓太", team: "巨人", career: ["東海大甲府高","東海大"] },
+    { name: "坂本達也", team: "巨人", career: ["博多工","富士大"] },
+    { name: "中田歩夢", team: "巨人", career: ["東奥義塾高"] },
+    { name: "村山源", team: "巨人", career: ["鹿屋中央高"] },
+    { name: "田上優弥", team: "巨人", career: ["日大藤沢高"] },
+    { name: "竹下徠空", team: "巨人", career: ["明徳義塾高"] },
+    { name: "北村流音", team: "巨人", career: ["桐生第一高"] },
+    { name: "川原田純平", team: "巨人", career: ["青森山田高"] },
+    { name: "鈴木大和", team: "巨人", career: ["北海高","北海学園大"] },
+    { name: "知念大成", team: "巨人", career: ["沖縄尚学高","沖縄電力"] },
+    { name: "相澤白虎", team: "巨人", career: ["桐蔭学園高"] },
+    { name: "笹原操希", team: "巨人", career: ["上田西高"] },
+    { name: "岩崎優", team: "阪神", career: ["清水東高","国士舘大"] },
+    { name: "岩貞祐太", team: "阪神", career: ["必由館高","横浜商科大"] },
+    { name: "西勇輝", team: "阪神", career: ["菰野高"] },
+    { name: "伊原陵人", team: "阪神", career: ["智弁学園高","大阪商業大","NTT西日本"] },
+    { name: "下村海翔", team: "阪神", career: ["九州国際大付高","青山学院大"] },
+    { name: "大竹耕太郎", team: "阪神", career: ["済々黌高","早稲田大"] },
+    { name: "椎葉剛", team: "阪神", career: ["島原中央高","ミキハウス","四国・徳島"] },
+    { name: "伊藤将司", team: "阪神", career: ["横浜高","国際武道大","JR東日本"] },
+    { name: "今朝丸裕喜", team: "阪神", career: ["報徳学園高"] },
+    { name: "髙橋遥人", team: "阪神", career: ["常葉橘高","亜細亜大"] },
+    { name: "門別啓人", team: "阪神", career: ["東海大札幌高"] },
+    { name: "才木浩人", team: "阪神", career: ["須磨翔風高"] },
+    { name: "畠世周", team: "阪神", career: ["近大福山高","近畿大"] },
+    { name: "及川雅貴", team: "阪神", career: ["横浜高"] },
+    { name: "村上頌樹", team: "阪神", career: ["智弁学園高","東洋大"] },
+    { name: "早瀬朔", team: "阪神", career: ["神村学園高"] },
+    { name: "桐敷拓馬", team: "阪神", career: ["本庄東高","新潟医療福祉大"] },
+    { name: "茨木秀俊", team: "阪神", career: ["帝京長岡高"] },
+    { name: "工藤泰成", team: "阪神", career: ["明桜高","東京国際大","四国・徳島"] },
+    { name: "富田蓮", team: "阪神", career: ["大垣商","三菱自動車岡崎"] },
+    { name: "早川太貴", team: "阪神", career: ["大麻高","小樽商科大","ウイン北広島"] },
+    { name: "木下里都", team: "阪神", career: ["福岡舞鶴高","福岡大","KMGホールディングス"] },
+    { name: "能登嵩都", team: "阪神", career: ["旭川大高","桐蔭横浜大"] },
+    { name: "石黒佑弥", team: "阪神", career: ["星城高","JR西日本"] },
+    { name: "岡留英貴", team: "阪神", career: ["沖縄尚学高","亜細亜大"] },
+    { name: "湯浅京己", team: "阪神", career: ["聖光学院高","BC・富山"] },
+    { name: "津田淳哉", team: "阪神", career: ["高田商","大阪経済大"] },
+    { name: "石井大智", team: "阪神", career: ["秋田工高専","四国・高知"] },
+    { name: "梅野隆太郎", team: "阪神", career: ["福岡工大城東高","福岡大"] },
+    { name: "坂本誠志郎", team: "阪神", career: ["履正社高","明治大"] },
+    { name: "伏見寅威", team: "阪神", career: ["東海大四高","東海大"] },
+    { name: "榮枝裕貴", team: "阪神", career: ["高知高","立命館大"] },
+    { name: "町田隼乙", team: "阪神", career: ["光明相模原高","BC・埼玉"] },
+    { name: "長坂拳弥", team: "阪神", career: ["高崎健康福祉大高崎高","東北福祉大"] },
+    { name: "藤田健斗", team: "阪神", career: ["中京学院大中京高"] },
+    { name: "中川勇斗", team: "阪神", career: ["京都国際高"] },
+    { name: "嶋村麟士朗", team: "阪神", career: ["高知商","四国・高知"] },
+    { name: "元山飛優", team: "阪神", career: ["佐久長聖高","東北福祉大"] },
+    { name: "木浪聖也", team: "阪神", career: ["青森山田高","亜細亜大","ホンダ"] },
+    { name: "大山悠輔", team: "阪神", career: ["つくば秀英高","白鴎大"] },
+    { name: "熊谷敬宥", team: "阪神", career: ["仙台育英高","立教大"] },
+    { name: "中野拓夢", team: "阪神", career: ["日大山形高","東北福祉大","三菱自動車岡崎"] },
+    { name: "佐藤輝明", team: "阪神", career: ["仁川学院高","近畿大"] },
+    { name: "立石正広", team: "阪神", career: ["高川学園高","創価大"] },
+    { name: "谷端将伍", team: "阪神", career: ["星稜高","日本大"] },
+    { name: "糸原健斗", team: "阪神", career: ["開星高","明治大","JX","ENEOS"] },
+    { name: "小幡竜平", team: "阪神", career: ["延岡学園高"] },
+    { name: "佐野大陽", team: "阪神", career: ["常葉橘高","中部大","日本海・富山"] },
+    { name: "山田脩也", team: "阪神", career: ["仙台育英高"] },
+    { name: "百﨑蒼生", team: "阪神", career: ["東海大熊本星翔高"] },
+    { name: "植田海", team: "阪神", career: ["近江高"] },
+    { name: "髙寺望夢", team: "阪神", career: ["上田西高"] },
+    { name: "森下翔太", team: "阪神", career: ["東海大相模高","中央大"] },
+    { name: "近本光司", team: "阪神", career: ["社高","関西学院大","大阪ガス"] },
+    { name: "濱田太貴", team: "阪神", career: ["明豊高"] },
+    { name: "岡城快生", team: "阪神", career: ["岡山一宮高","筑波大"] },
+    { name: "井坪陽生", team: "阪神", career: ["関東第一高"] },
+    { name: "島田海吏", team: "阪神", career: ["九州学院高","上武大"] },
+    { name: "前川右京", team: "阪神", career: ["智弁学園高"] },
+    { name: "小野寺暖", team: "阪神", career: ["京都翔英高","大阪商業大"] },
+    { name: "豊田寛", team: "阪神", career: ["東海大相模高","国際武道大","日立製作所"] },
+    { name: "福島圭音", team: "阪神", career: ["聖望学園高","白鴎大"] },
+    { name: "小川一平", team: "阪神", career: ["県立横須賀工","東海大九州キャンパス"] },
+    { name: "松原快", team: "阪神", career: ["高朋高","ロキテクノ富山","日本海・富山"] },
+    { name: "伊藤稜", team: "阪神", career: ["中京大中京高","中京大"] },
+    { name: "神宮僚介", team: "阪神", career: ["桐生第一高","東京農業大北海道オホーツク"] },
+    { name: "戸井零士", team: "阪神", career: ["天理高"] },
+    { name: "川﨑俊哲", team: "阪神", career: ["輪島高","日本海・石川"] },
+    { name: "西純矢", team: "阪神", career: ["創志学園高"] },
+    { name: "山﨑照英", team: "阪神", career: ["九州文化学園高","関西・兵庫"] },
+    { name: "東克樹", team: "DeNA", career: ["愛工大名電高","立命館大"] },
+    { name: "竹田祐", team: "DeNA", career: ["履正社高","明治大","三菱重工West"] },
+    { name: "伊勢大夢", team: "DeNA", career: ["九州学院高","明治大"] },
+    { name: "石田健大", team: "DeNA", career: ["広島工","法政大"] },
+    { name: "島田舜也", team: "DeNA", career: ["木更津総合高","東洋大"] },
+    { name: "大貫晋一", team: "DeNA", career: ["桐陽高","日本体育大","新日鉄住金鹿島"] },
+    { name: "小園健太", team: "DeNA", career: ["市立和歌山高"] },
+    { name: "山﨑康晃", team: "DeNA", career: ["帝京高","亜細亜大"] },
+    { name: "坂本裕哉", team: "DeNA", career: ["福岡大大濠高","立命館大"] },
+    { name: "入江大生", team: "DeNA", career: ["作新学院高","明治大"] },
+    { name: "吉野光樹", team: "DeNA", career: ["九州学院高","上武大","トヨタ自動車"] },
+    { name: "藤浪晋太郎", team: "DeNA", career: ["大阪桐蔭高"] },
+    { name: "篠木健太郎", team: "DeNA", career: ["木更津総合高","法政大"] },
+    { name: "武田陸玖", team: "DeNA", career: ["山形中央高"] },
+    { name: "橋本達弥", team: "DeNA", career: ["長田高","慶応大"] },
+    { name: "尾形崇斗", team: "DeNA", career: ["学法石川高"] },
+    { name: "松本凌人", team: "DeNA", career: ["神戸国際大付高","名城大"] },
+    { name: "若松尚輝", team: "DeNA", career: ["札幌第一高","札幌学院大","四国・高知"] },
+    { name: "佐々木千隼", team: "DeNA", career: ["日野高","桜美林大"] },
+    { name: "深沢鳳介", team: "DeNA", career: ["専大松戸高"] },
+    { name: "森原康平", team: "DeNA", career: ["広島・山陽高","近畿大工学部","新日鉄住金広畑"] },
+    { name: "坂口翔颯", team: "DeNA", career: ["報徳学園高","国学院大"] },
+    { name: "片山皓心", team: "DeNA", career: ["日立一高","桐蔭横浜大","ホンダ"] },
+    { name: "中川颯", team: "DeNA", career: ["桐光学園高","立教大"] },
+    { name: "石田裕太郎", team: "DeNA", career: ["静清高","中央大"] },
+    { name: "平良拳太郎", team: "DeNA", career: ["北山高"] },
+    { name: "中川虎大", team: "DeNA", career: ["箕島高"] },
+    { name: "宮城滝太", team: "DeNA", career: ["滋賀学園高"] },
+    { name: "岩田将貴", team: "DeNA", career: ["九州産大九州高","九州産業大"] },
+    { name: "堀岡隼人", team: "DeNA", career: ["青森山田高"] },
+    { name: "松尾汐恩", team: "DeNA", career: ["大阪桐蔭高"] },
+    { name: "戸柱恭孝", team: "DeNA", career: ["鹿屋中央高","駒沢大","NTT西日本"] },
+    { name: "益子京右", team: "DeNA", career: ["青藍泰斗高"] },
+    { name: "東妻純平", team: "DeNA", career: ["智弁和歌山高"] },
+    { name: "古市尊", team: "DeNA", career: ["高松南高","四国・徳島"] },
+    { name: "九鬼隆平", team: "DeNA", career: ["秀岳館高"] },
+    { name: "林琢真", team: "DeNA", career: ["東邦高","駒沢大"] },
+    { name: "牧秀悟", team: "DeNA", career: ["松本第一高","中央大"] },
+    { name: "小田康一郎", team: "DeNA", career: ["中京高","青山学院大"] },
+    { name: "森敬斗", team: "DeNA", career: ["桐蔭学園高"] },
+    { name: "京田陽太", team: "DeNA", career: ["青森山田高","日本大"] },
+    { name: "筒香嘉智", team: "DeNA", career: ["横浜高"] },
+    { name: "三森大貴", team: "DeNA", career: ["青森山田高"] },
+    { name: "柴田竜拓", team: "DeNA", career: ["岡山理大付高","国学院大"] },
+    { name: "宮下朝陽", team: "DeNA", career: ["北海高","東洋大"] },
+    { name: "加藤響", team: "DeNA", career: ["東海大相模高","東洋大","四国・徳島"] },
+    { name: "井上朋也", team: "DeNA", career: ["花咲徳栄高"] },
+    { name: "石上泰輝", team: "DeNA", career: ["徳島商","東洋大"] },
+    { name: "成瀬脩人", team: "DeNA", career: ["東海大菅生高","東海大","NTT西日本"] },
+    { name: "宮﨑敏郎", team: "DeNA", career: ["厳木高","日本文理大","セガサミー"] },
+    { name: "田内真翔", team: "DeNA", career: ["おかやま山陽高"] },
+    { name: "度会隆輝", team: "DeNA", career: ["横浜高","ENEOS"] },
+    { name: "佐野恵太", team: "DeNA", career: ["広陵高","明治大"] },
+    { name: "神里和毅", team: "DeNA", career: ["糸満高","中央大","日本生命"] },
+    { name: "勝又温史", team: "DeNA", career: ["日大鶴ヶ丘高"] },
+    { name: "井上絢登", team: "DeNA", career: ["久留米商","福岡大","四国・徳島"] },
+    { name: "梶原昂希", team: "DeNA", career: ["大分雄城台高","神奈川大"] },
+    { name: "蝦名達夫", team: "DeNA", career: ["青森商","青森大"] },
+    { name: "関根大気", team: "DeNA", career: ["東邦高"] },
+    { name: "濱将乃介", team: "DeNA", career: ["東海大甲府高","四国・高知","日本海・福井"] },
+    { name: "浜地真澄", team: "DeNA", career: ["福岡大大濠高"] },
+    { name: "清水麻成", team: "DeNA", career: ["樹徳高"] },
+    { name: "金渕光希", team: "DeNA", career: ["八戸工大一高"] },
+    { name: "吉岡暖", team: "DeNA", career: ["阿南光高"] },
+    { name: "馬場皐輔", team: "DeNA", career: ["仙台育英高","仙台大"] },
+    { name: "庄司陽斗", team: "DeNA", career: ["聖和学園高","青森大"] },
+    { name: "森下瑠大", team: "DeNA", career: ["京都国際高"] },
+    { name: "松本隆之介", team: "DeNA", career: ["横浜高"] },
+    { name: "上甲凌大", team: "DeNA", career: ["宇和島東高","伯和ビクトリーズ","四国・愛媛"] },
+    { name: "近藤大雅", team: "DeNA", career: ["専大北上高"] },
+    { name: "小笠原蒼", team: "DeNA", career: ["京都翔英高"] },
+    { name: "西巻賢二", team: "DeNA", career: ["仙台育英高"] },
+    { name: "清水詩太", team: "DeNA", career: ["京都国際高"] },
+    { name: "高見澤郁魅", team: "DeNA", career: ["敦賀気比高"] },
+    { name: "小針大輝", team: "DeNA", career: ["日大鶴ヶ丘高"] },
+    { name: "中西聖輝", team: "中日", career: ["智弁和歌山高","青山学院大"] },
+    { name: "橋本侑樹", team: "中日", career: ["大垣日大高","大阪商業大"] },
+    { name: "草加勝", team: "中日", career: ["創志学園高","亜細亜大"] },
+    { name: "櫻井頼之介", team: "中日", career: ["聖カタリナ学園高","東北福祉大"] },
+    { name: "柳裕也", team: "中日", career: ["横浜高","明治大"] },
+    { name: "髙橋宏斗", team: "中日", career: ["中京大中京高"] },
+    { name: "涌井秀章", team: "中日", career: ["横浜高"] },
+    { name: "金丸夢斗", team: "中日", career: ["神港橘高","関西大"] },
+    { name: "大野雄大", team: "中日", career: ["京都外大西高","佛教大"] },
+    { name: "仲地礼亜", team: "中日", career: ["嘉手納高","沖縄大"] },
+    { name: "松木平優太", team: "中日", career: ["精華高"] },
+    { name: "根尾昂", team: "中日", career: ["大阪桐蔭高"] },
+    { name: "伊藤茉央", team: "中日", career: ["喜多方高","東京農業大北海道オホーツク"] },
+    { name: "杉浦稔大", team: "中日", career: ["帯広大谷高","国学院大"] },
+    { name: "福敬登", team: "中日", career: ["神戸西高","JR九州"] },
+    { name: "福田幸之介", team: "中日", career: ["履正社高"] },
+    { name: "松葉貴大", team: "中日", career: ["東洋大姫路高","大阪体育大"] },
+    { name: "勝野昌慶", team: "中日", career: ["土岐商","三菱重工名古屋"] },
+    { name: "梅野雄吾", team: "中日", career: ["九州産大九州産高"] },
+    { name: "吉田聖弥", team: "中日", career: ["伊万里農林高","西濃運輸"] },
+    { name: "清水達也", team: "中日", career: ["花咲徳栄高"] },
+    { name: "篠﨑国忠", team: "中日", career: ["修徳高","四国・徳島"] },
+    { name: "藤嶋健人", team: "中日", career: ["東邦高"] },
+    { name: "齋藤綱記", team: "中日", career: ["北照高"] },
+    { name: "高橋幸佑", team: "中日", career: ["北照高"] },
+    { name: "有馬惠叶", team: "中日", career: ["聖カタリナ学園高"] },
+    { name: "牧野憲伸", team: "中日", career: ["白樺学園高","富士大","BC・信濃"] },
+    { name: "三浦瑞樹", team: "中日", career: ["盛岡大付高","東北福祉大"] },
+    { name: "近藤廉", team: "中日", career: ["豊南高","札幌学院大"] },
+    { name: "松山晋也", team: "中日", career: ["八戸学院野辺地西高","八戸学院大"] },
+    { name: "石伊雄太", team: "中日", career: ["近大工高専","近畿大工学部","日本生命"] },
+    { name: "木下拓哉", team: "中日", career: ["高知高","法政大","トヨタ自動車"] },
+    { name: "宇佐見真吾", team: "中日", career: ["市立柏高","城西国際大"] },
+    { name: "味谷大誠", team: "中日", career: ["花咲徳栄高"] },
+    { name: "加藤匠馬", team: "中日", career: ["三重高","青山学院大"] },
+    { name: "石橋康太", team: "中日", career: ["関東第一高"] },
+    { name: "辻本倫太郎", team: "中日", career: ["北海高","仙台大"] },
+    { name: "田中幹也", team: "中日", career: ["東海大菅生高","亜細亜大"] },
+    { name: "高橋周平", team: "中日", career: ["東海大甲府高"] },
+    { name: "村松開人", team: "中日", career: ["静岡高","明治大"] },
+    { name: "福永裕基", team: "中日", career: ["天理高","専修大","日本新薬"] },
+    { name: "石川昂弥", team: "中日", career: ["東邦高"] },
+    { name: "森駿太", team: "中日", career: ["桐光学園高"] },
+    { name: "土田龍空", team: "中日", career: ["近江高"] },
+    { name: "阿部寿樹", team: "中日", career: ["一関一高","明治大","ホンダ"] },
+    { name: "新保茉良", team: "中日", career: ["瀬戸内高","東北福祉大"] },
+    { name: "山本泰寛", team: "中日", career: ["慶応高","慶応大"] },
+    { name: "板山祐太郎", team: "中日", career: ["成立学園高","亜細亜大"] },
+    { name: "知野直人", team: "中日", career: ["第一学院高","BC・新潟"] },
+    { name: "樋口正修", team: "中日", career: ["北本高","駿河台大","BC・埼玉"] },
+    { name: "尾田剛樹", team: "中日", career: ["高野山高","大阪観光大","BC・栃木"] },
+    { name: "岡林勇希", team: "中日", career: ["菰野高"] },
+    { name: "大島洋平", team: "中日", career: ["享栄高","駒沢大","日本生命"] },
+    { name: "ブライト健太", team: "中日", career: ["葛飾野高","上武大"] },
+    { name: "川越誠司", team: "中日", career: ["北海高","北海学園大"] },
+    { name: "上林誠知", team: "中日", career: ["仙台育英高"] },
+    { name: "細川成也", team: "中日", career: ["明秀学園日立高"] },
+    { name: "花田旭", team: "中日", career: ["大阪桐蔭高","東洋大"] },
+    { name: "鵜飼航丞", team: "中日", career: ["中京大中京高","駒沢大"] },
+    { name: "能戸輝夢", team: "中日", career: ["明秀学園日立高"] },
+    { name: "井上剣也", team: "中日", career: ["鹿児島実"] },
+    { name: "森博人", team: "中日", career: ["豊川高","日本体育大"] },
+    { name: "土生翔太", team: "中日", career: ["横浜高","桜美林大","BC・茨城"] },
+    { name: "梅津晃大", team: "中日", career: ["仙台育英高","東洋大"] },
+    { name: "森山暁生", team: "中日", career: ["阿南光高"] },
+    { name: "山浅龍之介", team: "中日", career: ["聖光学院高"] },
+    { name: "日渡騰輝", team: "中日", career: ["霞ヶ浦高","BC・茨城"] },
+    { name: "中村奈一輝", team: "中日", career: ["宮崎商"] },
+    { name: "津田啓史", team: "中日", career: ["横浜高","三菱重工East"] },
+    { name: "石川大峨", team: "中日", career: ["掛川西高"] },
+    { name: "川上理偉", team: "中日", career: ["智弁学園高","大阪商業大"] },
+    { name: "福元悠真", team: "中日", career: ["智弁学園高","大阪商業大"] },
+    { name: "三上愛介", team: "中日", career: ["済美高","四国・愛媛"] },
+    { name: "齊藤汰直", team: "広島", career: ["武庫荘総合高","亜細亜大"] },
+    { name: "森浦大輔", team: "広島", career: ["天理高","天理大"] },
+    { name: "大瀬良大地", team: "広島", career: ["長崎日大高","九州共立大"] },
+    { name: "森翔平", team: "広島", career: ["鳥取商","関西大","三菱重工West"] },
+    { name: "常廣羽也斗", team: "広島", career: ["大分舞鶴高","青山学院大"] },
+    { name: "森下暢仁", team: "広島", career: ["大分商","明治大"] },
+    { name: "床田寛樹", team: "広島", career: ["箕面学園高","中部学院大"] },
+    { name: "栗林良吏", team: "広島", career: ["愛知黎明高","名城大","トヨタ自動車"] },
+    { name: "中﨑翔太", team: "広島", career: ["日南学園高"] },
+    { name: "髙太一", team: "広島", career: ["広陵高","大阪商業大"] },
+    { name: "黒原拓未", team: "広島", career: ["智弁和歌山高","関西学院大"] },
+    { name: "益田武尚", team: "広島", career: ["嘉穂高","北九州市立大","東京ガス"] },
+    { name: "佐藤柳之介", team: "広島", career: ["東陵高","富士大"] },
+    { name: "ケムナ誠", team: "広島", career: ["日南高","日本文理大"] },
+    { name: "滝田一希", team: "広島", career: ["寿都高","星槎道都大"] },
+    { name: "高橋昂也", team: "広島", career: ["花咲徳栄高"] },
+    { name: "工藤泰己", team: "広島", career: ["北海高","北海学園大"] },
+    { name: "塹江敦哉", team: "広島", career: ["高松北高"] },
+    { name: "赤木晴哉", team: "広島", career: ["天理高","佛教大"] },
+    { name: "長谷部銀次", team: "広島", career: ["中京大中京高","慶応大","トヨタ自動車"] },
+    { name: "鈴木健矢", team: "広島", career: ["木更津総合高","JX","ENEOS"] },
+    { name: "島内颯太郎", team: "広島", career: ["光陵高","九州共立大"] },
+    { name: "松本竜也", team: "広島", career: ["智弁学園高","ホンダ鈴鹿"] },
+    { name: "髙木快大", team: "広島", career: ["栄徳高","中京大"] },
+    { name: "斉藤優汰", team: "広島", career: ["苫小牧中央高"] },
+    { name: "アドゥワ誠", team: "広島", career: ["松山聖陵高"] },
+    { name: "岡本駿", team: "広島", career: ["徳島・城南高","甲南大"] },
+    { name: "玉村昇悟", team: "広島", career: ["丹生高"] },
+    { name: "遠藤淳志", team: "広島", career: ["霞ヶ浦高"] },
+    { name: "菊地ハルン", team: "広島", career: ["千葉学芸高"] },
+    { name: "日髙暖己", team: "広島", career: ["千葉学芸高"] },
+    { name: "辻大雅", team: "広島", career: ["二松学舎大付高"] },
+    { name: "會澤翼", team: "広島", career: ["水戸短大付高"] },
+    { name: "坂倉将吾", team: "広島", career: ["日大三高"] },
+    { name: "石原貴規", team: "広島", career: ["創志学園高","天理大"] },
+    { name: "持丸泰輝", team: "広島", career: ["旭川大高"] },
+    { name: "清水叶人", team: "広島", career: ["高崎健康福祉大高崎高"] },
+    { name: "髙木翔斗", team: "広島", career: ["県立岐阜商"] },
+    { name: "勝田成", team: "広島", career: ["関大北陽高","近畿大"] },
+    { name: "矢野雅哉", team: "広島", career: ["育英高","亜細亜大"] },
+    { name: "小園海斗", team: "広島", career: ["報徳学園高"] },
+    { name: "堂林翔太", team: "広島", career: ["中京大中京高"] },
+    { name: "佐々木泰", team: "広島", career: ["県立岐阜商","青山学院大"] },
+    { name: "菊池涼介", team: "広島", career: ["武蔵工大二高","中京学院大"] },
+    { name: "林晃汰", team: "広島", career: ["智弁和歌山高"] },
+    { name: "渡邉悠斗", team: "広島", career: ["堀越高","富士大"] },
+    { name: "西川篤夢", team: "広島", career: ["神村学園高伊賀"] },
+    { name: "仲田侑仁", team: "広島", career: ["沖縄尚学高"] },
+    { name: "内田湘大", team: "広島", career: ["利根商"] },
+    { name: "辰見鴻之介", team: "広島", career: ["香住丘高","西南学院大"] },
+    { name: "前川誠太", team: "広島", career: ["敦賀気比高"] },
+    { name: "佐藤啓介", team: "広島", career: ["中京大中京高","静岡大"] },
+    { name: "二俣翔一", team: "広島", career: ["磐田東高"] },
+    { name: "秋山翔吾", team: "広島", career: ["横浜創学館高","八戸大"] },
+    { name: "野間峻祥", team: "広島", career: ["村野工","中部学院大"] },
+    { name: "平川蓮", team: "広島", career: ["札幌国際情報高","仙台大"] },
+    { name: "末包昇大", team: "広島", career: ["高松商","東洋大","大阪ガス"] },
+    { name: "久保修", team: "広島", career: ["石見智翠館高","大阪観光大"] },
+    { name: "大盛穂", team: "広島", career: ["飛龍高","静岡産業大"] },
+    { name: "田村俊介", team: "広島", career: ["愛工大名電高"] },
+    { name: "名原典彦", team: "広島", career: ["瀬戸内高","青森大"] },
+    { name: "中村奨成", team: "広島", career: ["広陵高"] },
+    { name: "中村貴浩", team: "広島", career: ["九州国際大付高","九州産業大"] },
+    { name: "杉田健", team: "広島", career: ["日大三島高","日本大国際関係学部"] },
+    { name: "小船翼", team: "広島", career: ["知徳高"] },
+    { name: "竹下海斗", team: "広島", career: ["敦賀気比高"] },
+    { name: "河野佳", team: "広島", career: ["広陵高","大阪ガス"] },
+    { name: "杉原望来", team: "広島", career: ["京都国際高"] },
+    { name: "安竹俊喜", team: "広島", career: ["静岡高","静岡大"] },
+    { name: "小林結太", team: "広島", career: ["関西高","城西大"] },
+    { name: "岸本大希", team: "広島", career: ["長崎商","桐蔭横浜大","四国・徳島"] },
+    { name: "石山泰稚", team: "ヤクルト", career: ["金足農","東北福祉大","ヤマハ"] },
+    { name: "中村優斗", team: "ヤクルト", career: ["諫早農","愛知工業大"] },
+    { name: "清水昇", team: "ヤクルト", career: ["帝京高","国学院大"] },
+    { name: "奥川恭伸", team: "ヤクルト", career: ["星稜高"] },
+    { name: "石川雅規", team: "ヤクルト", career: ["秋田商","青山学院大"] },
+    { name: "木澤尚文", team: "ヤクルト", career: ["慶応高","慶応大"] },
+    { name: "吉村貢司郎", team: "ヤクルト", career: ["日大豊山高","国学院大","東芝"] },
+    { name: "星知弥", team: "ヤクルト", career: ["宇都宮工","明治大"] },
+    { name: "山野太一", team: "ヤクルト", career: ["高川学園高","東北福祉大"] },
+    { name: "松本健吾", team: "ヤクルト", career: ["東海大菅生高","亜細亜大","トヨタ自動車"] },
+    { name: "小川泰弘", team: "ヤクルト", career: ["愛知・成章高","創価大"] },
+    { name: "荘司宏太", team: "ヤクルト", career: ["駿台甲府高","国士舘大","セガサミー"] },
+    { name: "山崎太陽", team: "ヤクルト", career: ["帝京五高","創価大"] },
+    { name: "田口麗斗", team: "ヤクルト", career: ["広島新庄高"] },
+    { name: "石原勇輝", team: "ヤクルト", career: ["広陵高","明治大"] },
+    { name: "高梨裕稔", team: "ヤクルト", career: ["土気高","山梨学院大"] },
+    { name: "拓也", team: "ヤクルト", career: ["慶応高","慶応大"] },
+    { name: "増居翔太", team: "ヤクルト", career: ["彦根東高","慶応大","トヨタ自動車"] },
+    { name: "大西広樹", team: "ヤクルト", career: ["大商大高","大阪商業大"] },
+    { name: "小澤怜史", team: "ヤクルト", career: ["日大三島高"] },
+    { name: "大道温貴", team: "ヤクルト", career: ["春日部共栄高","八戸学院大"] },
+    { name: "高橋奎二", team: "ヤクルト", career: ["龍谷大平安高"] },
+    { name: "鈴木蓮吾", team: "ヤクルト", career: ["東海大甲府高"] },
+    { name: "長谷川宙輝", team: "ヤクルト", career: ["聖徳学園高"] },
+    { name: "坂本拓己", team: "ヤクルト", career: ["知内高"] },
+    { name: "飯田琉斗", team: "ヤクルト", career: ["向上高","横浜商科大","ENEOS"] },
+    { name: "阪口皓亮", team: "ヤクルト", career: ["北海高"] },
+    { name: "丸山翔大", team: "ヤクルト", career: ["小倉工","西日本工大"] },
+    { name: "下川隼佑", team: "ヤクルト", career: ["湘南工大付高","神奈川工科大"] },
+    { name: "廣澤優", team: "ヤクルト", career: ["日大三高","JFE東日本","四国・愛媛"] },
+    { name: "沼田翔平", team: "ヤクルト", career: ["旭川大高"] },
+    { name: "青柳晃洋", team: "ヤクルト", career: ["川崎工科高","帝京大"] },
+    { name: "古賀優大", team: "ヤクルト", career: ["明徳義塾高"] },
+    { name: "中村悠平", team: "ヤクルト", career: ["福井商"] },
+    { name: "松本直樹", team: "ヤクルト", career: ["丸亀高","立教大","西濃運輸"] },
+    { name: "柿沼友哉", team: "ヤクルト", career: ["誠恵高","日本大国際関係学部"] },
+    { name: "橋本星哉", team: "ヤクルト", career: ["興国高","中央学院大"] },
+    { name: "矢野泰二郎", team: "ヤクルト", career: ["済美高","四国・愛媛"] },
+    { name: "鈴木叶", team: "ヤクルト", career: ["常葉大菊川高"] },
+    { name: "赤羽由紘", team: "ヤクルト", career: ["日本ウェルネス信州筑北高","BC・信濃"] },
+    { name: "山田哲人", team: "ヤクルト", career: ["履正社高"] },
+    { name: "内山壮真", team: "ヤクルト", career: ["星稜高"] },
+    { name: "松下歩叶", team: "ヤクルト", career: ["桐蔭学園高","法政大"] },
+    { name: "長岡秀樹", team: "ヤクルト", career: ["八千代松陰高"] },
+    { name: "茂木栄五郎", team: "ヤクルト", career: ["桐蔭学園高","早稲田大"] },
+    { name: "宮本丈", team: "ヤクルト", career: ["履正社高","奈良学園大"] },
+    { name: "山野辺翔", team: "ヤクルト", career: ["桐蔭学園高","桜美林大","三菱自動車岡崎"] },
+    { name: "石井巧", team: "ヤクルト", career: ["作新学院高","中央大","NTT東日本"] },
+    { name: "松川玲央", team: "ヤクルト", career: ["関西高","城西大"] },
+    { name: "北村恵吾", team: "ヤクルト", career: ["近江高","中央大"] },
+    { name: "田中陽翔", team: "ヤクルト", career: ["高崎健康福祉大高崎高"] },
+    { name: "武岡龍世", team: "ヤクルト", career: ["八戸学院光星高"] },
+    { name: "伊藤琉偉", team: "ヤクルト", career: ["東京農大二高","BC・新潟"] },
+    { name: "並木秀尊", team: "ヤクルト", career: ["市立川口高","独協大"] },
+    { name: "丸山和郁", team: "ヤクルト", career: ["前橋育英高","明治大"] },
+    { name: "塩見泰隆", team: "ヤクルト", career: ["武相高","帝京大","JX","ENEOS"] },
+    { name: "モイセエフニキータ", team: "ヤクルト", career: ["豊川高"] },
+    { name: "西村瑠伊斗", team: "ヤクルト", career: ["京都外大西高"] },
+    { name: "澤井廉", team: "ヤクルト", career: ["中京大中京高","中京大"] },
+    { name: "増田珠", team: "ヤクルト", career: ["横浜高"] },
+    { name: "岩田幸宏", team: "ヤクルト", career: ["東洋大姫路高","ミキハウス","BC・信濃"] },
+    { name: "モンテル", team: "ヤクルト", career: ["金光大阪高","OBC高島","琉球ブルーオーシャンズ","四国・徳島"] },
+    { name: "竹山日向", team: "ヤクルト", career: ["享栄高"] },
+    { name: "西舘昂汰", team: "ヤクルト", career: ["筑陽学園高","専修大"] },
+    { name: "小宮悠瞳", team: "ヤクルト", career: ["川崎総合科学高"] },
+    { name: "西濱勇星", team: "ヤクルト", career: ["関東学園大付高","BC・群馬"] },
+    { name: "翔聖", team: "ヤクルト", career: ["鶯歌工商高"] },
+    { name: "佐藤琢磨", team: "ヤクルト", career: ["新潟青陵高","新潟医療福祉大"] },
+    { name: "松本龍之介", team: "ヤクルト", career: ["東海大山形高","関西・堺"] },
+    { name: "中川拓真", team: "ヤクルト", career: ["豊橋中央高"] },
+    { name: "澤野聖悠", team: "ヤクルト", career: ["誉高"] },
+    { name: "根岸辰昇", team: "ヤクルト", career: ["慶応高","ノースカロライナA＆T州大"] },
+    { name: "髙野颯太", team: "ヤクルト", career: ["三刀屋高"] },
+    { name: "上沢直之", team: "ソフトバンク", career: ["専大松戸高"] },
+    { name: "津森宥紀", team: "ソフトバンク", career: ["和歌山東高","東北福祉大"] },
+    { name: "稲川竜汰", team: "ソフトバンク", career: ["折尾愛真高","九州共立大"] },
+    { name: "東浜巨", team: "ソフトバンク", career: ["沖縄尚学高","亜細亜大"] },
+    { name: "大津亮介", team: "ソフトバンク", career: ["九州産大九州高","帝京大","日本製鉄鹿島"] },
+    { name: "村上泰斗", team: "ソフトバンク", career: ["神戸弘陵高"] },
+    { name: "藤原大翔", team: "ソフトバンク", career: ["飯塚高"] },
+    { name: "鈴木豪太", team: "ソフトバンク", career: ["東海大静岡翔洋高","大阪商業大"] },
+    { name: "岩井俊介", team: "ソフトバンク", career: ["京都翔英高","名城大"] },
+    { name: "安德駿", team: "ソフトバンク", career: ["久留米商","富士大"] },
+    { name: "大江竜聖", team: "ソフトバンク", career: ["二松学舎大付高"] },
+    { name: "中村稔弥", team: "ソフトバンク", career: ["清峰高","亜細亜大"] },
+    { name: "杉山一樹", team: "ソフトバンク", career: ["駿河総合高","三菱重工広島"] },
+    { name: "前田悠伍", team: "ソフトバンク", career: ["大阪桐蔭高"] },
+    { name: "伊藤優輔", team: "ソフトバンク", career: ["小山台高","中央大","三菱パワー"] },
+    { name: "大関友久", team: "ソフトバンク", career: ["土浦湖北高","仙台大"] },
+    { name: "藤井皓哉", team: "ソフトバンク", career: ["おかやま山陽高"] },
+    { name: "松本晴", team: "ソフトバンク", career: ["樟南高","亜細亜大"] },
+    { name: "相良雅斗", team: "ソフトバンク", career: ["豊田大谷高","岐阜協立大"] },
+    { name: "前田純", team: "ソフトバンク", career: ["中部商","日本文理大"] },
+    { name: "大山凌", team: "ソフトバンク", career: ["白鴎大足利高","東日本国際大"] },
+    { name: "木村大成", team: "ソフトバンク", career: ["北海高"] },
+    { name: "大竹風雅", team: "ソフトバンク", career: ["光南高","東北福祉大"] },
+    { name: "大野稼頭央", team: "ソフトバンク", career: ["大島高"] },
+    { name: "上茶谷大河", team: "ソフトバンク", career: ["京都学園高","東洋大"] },
+    { name: "松本裕樹", team: "ソフトバンク", career: ["盛岡大付高"] },
+    { name: "木村光", team: "ソフトバンク", career: ["奈良大付高","佛教大"] },
+    { name: "岩崎峻典", team: "ソフトバンク", career: ["履正社高","東洋大"] },
+    { name: "渡邉陸", team: "ソフトバンク", career: ["神村学園高"] },
+    { name: "嶺井博希", team: "ソフトバンク", career: ["沖縄尚学高","亜細亜大"] },
+    { name: "山本祐大", team: "ソフトバンク", career: ["京都翔英高","BC・滋賀"] },
+    { name: "谷川原健太", team: "ソフトバンク", career: ["豊橋中央高"] },
+    { name: "石塚綜一郎", team: "ソフトバンク", career: ["黒沢尻工"] },
+    { name: "海野隆司", team: "ソフトバンク", career: ["関西高","東海大"] },
+    { name: "藤田悠太郎", team: "ソフトバンク", career: ["福岡大大濠高"] },
+    { name: "川瀬晃", team: "ソフトバンク", career: ["大分商"] },
+    { name: "山川穂高", team: "ソフトバンク", career: ["中部商","富士大"] },
+    { name: "今宮健太", team: "ソフトバンク", career: ["明豊高"] },
+    { name: "中村晃", team: "ソフトバンク", career: ["帝京高"] },
+    { name: "牧原大成", team: "ソフトバンク", career: ["熊本・城北高"] },
+    { name: "栗原陵矢", team: "ソフトバンク", career: ["春江工"] },
+    { name: "庄子雄大", team: "ソフトバンク", career: ["横浜高","神奈川大"] },
+    { name: "廣瀨隆太", team: "ソフトバンク", career: ["慶応高","慶応大"] },
+    { name: "イヒネイツア", team: "ソフトバンク", career: ["誉高"] },
+    { name: "宇野真仁朗", team: "ソフトバンク", career: ["早稲田実"] },
+    { name: "秋広優人", team: "ソフトバンク", career: ["二松学舎大付高"] },
+    { name: "髙橋隆慶", team: "ソフトバンク", career: ["明秀学園日立高","中央大","JR東日本"] },
+    { name: "石見颯真", team: "ソフトバンク", career: ["愛工大名電高"] },
+    { name: "野村勇", team: "ソフトバンク", career: ["藤井学園寒川高","拓殖大","NTT西日本"] },
+    { name: "近藤健介", team: "ソフトバンク", career: ["横浜高"] },
+    { name: "柳田悠岐", team: "ソフトバンク", career: ["広島商","広島経済大"] },
+    { name: "周東佑京", team: "ソフトバンク", career: ["東京農大二高","東京農業大北海道オホーツク"] },
+    { name: "正木智也", team: "ソフトバンク", career: ["慶応高","慶応大"] },
+    { name: "柳町達", team: "ソフトバンク", career: ["慶応高","慶応大"] },
+    { name: "笹川吉康", team: "ソフトバンク", career: ["横浜商"] },
+    { name: "緒方理貢", team: "ソフトバンク", career: ["京都外大西高","駒沢大"] },
+    { name: "川村友斗", team: "ソフトバンク", career: ["北海高","仙台大"] },
+    { name: "山本恵大", team: "ソフトバンク", career: ["国士舘高","明星大"] },
+    { name: "長谷川威展", team: "ソフトバンク", career: ["花咲徳栄高","金沢学院大"] },
+    { name: "宮里優吾", team: "ソフトバンク", career: ["岩倉高","東京農業大"] },
+    { name: "河野伸一朗", team: "ソフトバンク", career: ["宮崎学園高"] },
+    { name: "川口冬弥", team: "ソフトバンク", career: ["東海大菅生高","城西国際大","ハナマウイ","四国・徳島"] },
+    { name: "村田賢一", team: "ソフトバンク", career: ["春日部共栄高","明治大"] },
+    { name: "津嘉山憲志郎", team: "ソフトバンク", career: ["神戸国際大付高"] },
+    { name: "相原雄太", team: "ソフトバンク", career: ["伊奈学園総合高","仙台大"] },
+    { name: "井﨑燦志郎", team: "ソフトバンク", career: ["福岡高"] },
+    { name: "岡田皓一朗", team: "ソフトバンク", career: ["智弁学園高","大阪商業大"] },
+    { name: "澤柳亮太郎", team: "ソフトバンク", career: ["明治学院東村山高","明治学院大","ロキテクノ富山"] },
+    { name: "大矢琉晟", team: "ソフトバンク", career: ["中京大中京高","中京大"] },
+    { name: "山崎琢磨", team: "ソフトバンク", career: ["石見智翠館高"] },
+    { name: "熊谷太雅", team: "ソフトバンク", career: ["東陵高"] },
+    { name: "塩士暖", team: "ソフトバンク", career: ["門前高"] },
+    { name: "長﨑蓮汰", team: "ソフトバンク", career: ["滋賀学園高"] },
+    { name: "田上奏大", team: "ソフトバンク", career: ["履正社高"] },
+    { name: "長水啓眞", team: "ソフトバンク", career: ["京都国際高"] },
+    { name: "内野海斗", team: "ソフトバンク", career: ["武田高"] },
+    { name: "岡植純平", team: "ソフトバンク", career: ["飾磨工"] },
+    { name: "佐々木明都", team: "ソフトバンク", career: ["学法福島高"] },
+    { name: "北斗", team: "ソフトバンク", career: ["興南高","中央大"] },
+    { name: "小林樹斗", team: "ソフトバンク", career: ["智弁和歌山高"] },
+    { name: "飛田悠成", team: "ソフトバンク", career: ["神奈川・金沢高"] },
+    { name: "大友宗", team: "ソフトバンク", career: ["鳥羽高","帝京大","日本通運","BC・茨城"] },
+    { name: "牧原巧汰", team: "ソフトバンク", career: ["日大藤沢高"] },
+    { name: "池田栞太", team: "ソフトバンク", career: ["関根学園高"] },
+    { name: "盛島稜大", team: "ソフトバンク", career: ["興南高"] },
+    { name: "藤野恵音", team: "ソフトバンク", career: ["戸畑高"] },
+    { name: "桑原秀侍", team: "ソフトバンク", career: ["神村学園高"] },
+    { name: "広瀬結煌", team: "ソフトバンク", career: ["市立松戸高"] },
+    { name: "佐倉侠史朗", team: "ソフトバンク", career: ["九州国際大付高"] },
+    { name: "中澤恒貴", team: "ソフトバンク", career: ["八戸学院光星高"] },
+    { name: "江崎歩", team: "ソフトバンク", career: ["福井工大福井高"] },
+    { name: "大橋令和", team: "ソフトバンク", career: ["オイスカ浜松国際高"] },
+    { name: "山下恭吾", team: "ソフトバンク", career: ["福岡大大濠高"] },
+    { name: "西尾歩真", team: "ソフトバンク", career: ["中京学院大中京高","中京学院大"] },
+    { name: "大泉周也", team: "ソフトバンク", career: ["山形中央高","日本製鉄鹿島","BC・福島"] },
+    { name: "漁府輝羽", team: "ソフトバンク", career: ["おかやま山陽高","東北福祉大"] },
+    { name: "木下勇人", team: "ソフトバンク", career: ["千葉経大付高"] },
+    { name: "鈴木貴大", team: "ソフトバンク", career: ["藤沢清流高","富士大","CLUBREBASE"] },
+    { name: "生海", team: "ソフトバンク", career: ["九州国際大付高","東北福祉大"] },
+    { name: "重松凱人", team: "ソフトバンク", career: ["戸畑高","亜細亜大"] },
+    { name: "佐藤航太", team: "ソフトバンク", career: ["八戸学院光星高"] },
+    { name: "矢澤宏太", team: "日本ハム", career: ["藤嶺藤沢高","日本体育大"] },
+    { name: "生田目翼", team: "日本ハム", career: ["水戸工","流通経済大","日本通運"] },
+    { name: "加藤貴之", team: "日本ハム", career: ["拓大紅陵高","新日鉄住金かずさマジック"] },
+    { name: "北山亘基", team: "日本ハム", career: ["京都成章高","京都産業大"] },
+    { name: "達孝太", team: "日本ハム", career: ["天理高"] },
+    { name: "伊藤大海", team: "日本ハム", career: ["駒大苫小牧高","苫小牧駒沢大"] },
+    { name: "山﨑福也", team: "日本ハム", career: ["日大三高","明治大"] },
+    { name: "玉井大翔", team: "日本ハム", career: ["旭川実","東京農業大北海道オホーツク","新日鉄住金かずさマジック"] },
+    { name: "上原健太", team: "日本ハム", career: ["広陵高","明治大"] },
+    { name: "金村尚真", team: "日本ハム", career: ["岡山学芸館高","富士大"] },
+    { name: "宮西尚生", team: "日本ハム", career: ["市立尼崎高","関西学院大"] },
+    { name: "田中正義", team: "日本ハム", career: ["創価高","創価大"] },
+    { name: "大川慈英", team: "日本ハム", career: ["常総学院高","明治大"] },
+    { name: "河野竜生", team: "日本ハム", career: ["鳴門高","JFE西日本"] },
+    { name: "細野晴希", team: "日本ハム", career: ["東亜学園高","東洋大"] },
+    { name: "柴田獅子", team: "日本ハム", career: ["福岡大大濠高"] },
+    { name: "藤田琉生", team: "日本ハム", career: ["東海大相模高"] },
+    { name: "堀瑞輝", team: "日本ハム", career: ["広島新庄高"] },
+    { name: "浅利太門", team: "日本ハム", career: ["興国高","明治大"] },
+    { name: "島本浩也", team: "日本ハム", career: ["福知山成美高"] },
+    { name: "福谷浩司", team: "日本ハム", career: ["愛知・横須賀高","慶応大"] },
+    { name: "福島蓮", team: "日本ハム", career: ["八戸西高"] },
+    { name: "畔柳亨丞", team: "日本ハム", career: ["中京大中京高"] },
+    { name: "柳川大晟", team: "日本ハム", career: ["九州国際大付高"] },
+    { name: "齋藤友貴哉", team: "日本ハム", career: ["山形中央高","桐蔭横浜大","ホンダ"] },
+    { name: "池田隆英", team: "日本ハム", career: ["創価高","創価大"] },
+    { name: "菊地大稀", team: "日本ハム", career: ["佐渡高","桐蔭横浜大"] },
+    { name: "清水大暉", team: "日本ハム", career: ["前橋商"] },
+    { name: "山城航太郎", team: "日本ハム", career: ["福岡大大濠高","法政大"] },
+    { name: "山本拓実", team: "日本ハム", career: ["市立西宮高"] },
+    { name: "有原航平", team: "日本ハム", career: ["広陵高","早稲田大"] },
+    { name: "郡司裕也", team: "日本ハム", career: ["仙台育英高","慶応大"] },
+    { name: "清水優心", team: "日本ハム", career: ["九州国際大付高"] },
+    { name: "進藤勇也", team: "日本ハム", career: ["筑陽学園高","上武大"] },
+    { name: "藤森海斗", team: "日本ハム", career: ["明徳義塾高"] },
+    { name: "吉田賢吾", team: "日本ハム", career: ["横浜商大高","桐蔭横浜大"] },
+    { name: "田宮裕涼", team: "日本ハム", career: ["成田高"] },
+    { name: "梅林優貴", team: "日本ハム", career: ["高陽東高","広島文化学園大"] },
+    { name: "上川畑大悟", team: "日本ハム", career: ["倉敷商","日本大","NTT東日本"] },
+    { name: "野村佑希", team: "日本ハム", career: ["花咲徳栄高"] },
+    { name: "中島卓也", team: "日本ハム", career: ["福岡工"] },
+    { name: "清宮幸太郎", team: "日本ハム", career: ["早稲田実"] },
+    { name: "有薗直輝", team: "日本ハム", career: ["千葉学芸高"] },
+    { name: "水野達稀", team: "日本ハム", career: ["丸亀城西高","JR四国"] },
+    { name: "阪口樂", team: "日本ハム", career: ["岐阜第一高"] },
+    { name: "大塚瑠晏", team: "日本ハム", career: ["東海大相模高","東海大"] },
+    { name: "半田南十", team: "日本ハム", career: ["日大藤沢高"] },
+    { name: "山縣秀", team: "日本ハム", career: ["早大学院高","早稲田大"] },
+    { name: "細川凌平", team: "日本ハム", career: ["智弁和歌山高"] },
+    { name: "奈良間大己", team: "日本ハム", career: ["常葉大菊川高","立正大"] },
+    { name: "明瀬諒介", team: "日本ハム", career: ["鹿児島城西高"] },
+    { name: "西川遥輝", team: "日本ハム", career: ["智弁和歌山高"] },
+    { name: "淺間大基", team: "日本ハム", career: ["横浜高"] },
+    { name: "宮崎一樹", team: "日本ハム", career: ["山梨学院高","山梨学院大"] },
+    { name: "エドポロケイン", team: "日本ハム", career: ["日本航空高","大阪学院大"] },
+    { name: "五十幡亮汰", team: "日本ハム", career: ["佐野日大高","中央大"] },
+    { name: "水谷瞬", team: "日本ハム", career: ["石見智翠館高"] },
+    { name: "今川優馬", team: "日本ハム", career: ["東海大四高","東海大北海道キャンパス","JFE東日本"] },
+    { name: "万波中正", team: "日本ハム", career: ["横浜高"] },
+    { name: "加藤大和", team: "日本ハム", career: ["帝京大可児高"] },
+    { name: "松本遼大", team: "日本ハム", career: ["花巻東高"] },
+    { name: "清宮虎多朗", team: "日本ハム", career: ["八千代松陰高"] },
+    { name: "松岡洸希", team: "日本ハム", career: ["桶川西高","BC・武蔵"] },
+    { name: "宮内春輝", team: "日本ハム", career: ["多古高","明星大","日本製紙石巻"] },
+    { name: "川勝空人", team: "日本ハム", career: ["生光学園高"] },
+    { name: "澁谷純希", team: "日本ハム", career: ["帯広農"] },
+    { name: "横山永遠", team: "日本ハム", career: ["八戸学院光星高","青森中央学院大"] },
+    { name: "福田俊", team: "日本ハム", career: ["横浜創学館高","星槎道都大"] },
+    { name: "安西叶翔", team: "日本ハム", career: ["常葉大菊川高"] },
+    { name: "根本悠楓", team: "日本ハム", career: ["苫小牧中央高"] },
+    { name: "濵田泰希", team: "日本ハム", career: ["京都国際高"] },
+    { name: "常谷拓輝", team: "日本ハム", career: ["札幌静修高","北海学園大"] },
+    { name: "藤田大清", team: "日本ハム", career: ["花咲徳栄高"] },
+    { name: "山口アタル", team: "日本ハム", career: ["ブリタニア高","コルビーコミュニティカレッジ","テキサス大タイラー校中退"] },
+    { name: "星野ひので", team: "日本ハム", career: ["前橋工"] },
+    { name: "岸孝之", team: "楽天", career: ["名取北高","東北学院大"] },
+    { name: "藤原聡大", team: "楽天", career: ["水口高","花園大"] },
+    { name: "古謝樹", team: "楽天", career: ["湘南学院高","桐蔭横浜大"] },
+    { name: "前田健太", team: "楽天", career: ["PL学園高"] },
+    { name: "荘司康誠", team: "楽天", career: ["新潟明訓高","立教大"] },
+    { name: "伊藤樹", team: "楽天", career: ["仙台育英高","早稲田大"] },
+    { name: "早川隆久", team: "楽天", career: ["木更津総合高","早稲田大"] },
+    { name: "中込陽翔", team: "楽天", career: ["山梨学院高","山梨学院大","四国・徳島"] },
+    { name: "酒居知史", team: "楽天", career: ["龍谷大平安高","大阪体育大","大阪ガス"] },
+    { name: "田中千晴", team: "楽天", career: ["浪速高","国学院大"] },
+    { name: "渡辺翔太", team: "楽天", career: ["北九州高","九州産業大"] },
+    { name: "江原雅裕", team: "楽天", career: ["天理高","国学院大","日鉄ステンレス"] },
+    { name: "加治屋蓮", team: "楽天", career: ["宮崎・福島高","JR九州"] },
+    { name: "九谷瑠", team: "楽天", career: ["堅田高","大阪大谷大","矢場とんブースターズ","王子"] },
+    { name: "藤平尚真", team: "楽天", career: ["横浜高"] },
+    { name: "藤井聖", team: "楽天", career: ["富士市立高","東洋大","JX","ENEOS"] },
+    { name: "西垣雅矢", team: "楽天", career: ["報徳学園高","早稲田大"] },
+    { name: "津留﨑大成", team: "楽天", career: ["慶応高","慶応大"] },
+    { name: "坂井陽翔", team: "楽天", career: ["滝川二高"] },
+    { name: "日當直喜", team: "楽天", career: ["東海大菅生高"] },
+    { name: "鈴木翔天", team: "楽天", career: ["向上高","富士大"] },
+    { name: "瀧中瞭太", team: "楽天", career: ["高島高","龍谷大","ホンダ鈴鹿"] },
+    { name: "辛島航", team: "楽天", career: ["飯塚高"] },
+    { name: "泰勝利", team: "楽天", career: ["神村学園高"] },
+    { name: "古賀康誠", team: "楽天", career: ["下関国際高"] },
+    { name: "西口直人", team: "楽天", career: ["山本高","甲賀健康医療専門学校"] },
+    { name: "林優樹", team: "楽天", career: ["近江高","西濃運輸"] },
+    { name: "今野龍太", team: "楽天", career: ["岩出山高"] },
+    { name: "大内誠弥", team: "楽天", career: ["日本ウェルネス宮城高"] },
+    { name: "内星龍", team: "楽天", career: ["履正社高"] },
+    { name: "柴田大地", team: "楽天", career: ["日体荏原高","日本体育大","日本通運"] },
+    { name: "伊藤大晟", team: "楽天", career: ["れいめい高"] },
+    { name: "太田光", team: "楽天", career: ["広陵高","大阪商業大"] },
+    { name: "伊藤光", team: "楽天", career: ["明徳義塾高"] },
+    { name: "田中貴也", team: "楽天", career: ["八重山商工","山梨学院大"] },
+    { name: "YG安田", team: "楽天", career: ["須磨翔風高","愛知大"] },
+    { name: "堀内謙伍", team: "楽天", career: ["静岡高"] },
+    { name: "石原彪", team: "楽天", career: ["京都翔英高"] },
+    { name: "大栄利哉", team: "楽天", career: ["学法石川高"] },
+    { name: "小深田大翔", team: "楽天", career: ["神戸国際大付高","近畿大","大阪ガス"] },
+    { name: "宗山塁", team: "楽天", career: ["広陵高","明治大"] },
+    { name: "浅村栄斗", team: "楽天", career: ["大阪桐蔭高"] },
+    { name: "村林一輝", team: "楽天", career: ["大塚高"] },
+    { name: "鈴木大地", team: "楽天", career: ["桐蔭学園高","東洋大"] },
+    { name: "黒川史陽", team: "楽天", career: ["智弁和歌山高"] },
+    { name: "繁永晟", team: "楽天", career: ["大阪桐蔭高","中央大"] },
+    { name: "渡邊佳明", team: "楽天", career: ["横浜高","明治大"] },
+    { name: "伊藤裕季也", team: "楽天", career: ["日大三高","立正大"] },
+    { name: "平良竜哉", team: "楽天", career: ["前原高","九州共立大","NTT西日本"] },
+    { name: "ワォーターズ", team: "楽天", career: ["日本ウェルネス沖縄高"] },
+    { name: "入江大樹", team: "楽天", career: ["仙台育英高"] },
+    { name: "青野拓海", team: "楽天", career: ["氷見高"] },
+    { name: "小森航大郎", team: "楽天", career: ["宇部工"] },
+    { name: "陽柏翔", team: "楽天", career: ["明秀学園日立高","BC・茨城"] },
+    { name: "金子京介", team: "楽天", career: ["盛岡大付高","神奈川大"] },
+    { name: "辰己涼介", team: "楽天", career: ["社高","立命館大"] },
+    { name: "田中和基", team: "楽天", career: ["西南学院高","立教大"] },
+    { name: "中島大輔", team: "楽天", career: ["龍谷大平安高","青山学院大"] },
+    { name: "吉納翼", team: "楽天", career: ["東邦高","早稲田大"] },
+    { name: "佐藤直樹", team: "楽天", career: ["報徳学園高","JR西日本"] },
+    { name: "阪上翔也", team: "楽天", career: ["神戸国際大付高","近畿大"] },
+    { name: "武藤敦貴", team: "楽天", career: ["都城東高"] },
+    { name: "小郷裕哉", team: "楽天", career: ["関西高","立正大"] },
+    { name: "吉野創士", team: "楽天", career: ["昌平高"] },
+    { name: "德山一翔", team: "楽天", career: ["鳴門渦潮高","環太平洋大"] },
+    { name: "松田啄磨", team: "楽天", career: ["大冠高","大阪産業大"] },
+    { name: "中沢匠磨", team: "楽天", career: ["白鴎大足利高","白鴎大"] },
+    { name: "水上桂", team: "楽天", career: ["明石商"] },
+    { name: "島原大河", team: "楽天", career: ["敦賀気比高","日本経済大","四国・愛媛"] },
+    { name: "岸本佑也", team: "楽天", career: ["奈良大付高"] },
+    { name: "前田銀治", team: "楽天", career: ["三島南高"] },
+    { name: "幌村黛汰", team: "楽天", career: ["帝京長岡高","日本海・富山"] },
+    { name: "大坪梓恩", team: "楽天", career: ["屋久島おおぞら高","日本プロスポーツ専門学校","日本海・石川"] },
+    { name: "毛利海大", team: "ロッテ", career: ["福岡大大濠高","明治大"] },
+    { name: "小島和哉", team: "ロッテ", career: ["浦和学院高","早稲田大"] },
+    { name: "横山陸人", team: "ロッテ", career: ["専大松戸高"] },
+    { name: "種市篤暉", team: "ロッテ", career: ["八戸工大一高"] },
+    { name: "石垣元気", team: "ロッテ", career: ["高崎健康福祉大高崎高"] },
+    { name: "唐川侑己", team: "ロッテ", career: ["成田高"] },
+    { name: "石川柊太", team: "ロッテ", career: ["総合工科高","創価大"] },
+    { name: "東妻勇輔", team: "ロッテ", career: ["智弁和歌山高","日本体育大"] },
+    { name: "菊地吏玖", team: "ロッテ", career: ["札幌大谷高","専修大"] },
+    { name: "西野勇士", team: "ロッテ", career: ["新湊高"] },
+    { name: "廣畑敦也", team: "ロッテ", career: ["玉野光南高","帝京大","三菱自動車倉敷オーシャンズ"] },
+    { name: "大谷輝龍", team: "ロッテ", career: ["小松大谷高","JFE東日本","伏木海陸運送","日本海・富山"] },
+    { name: "八木彬", team: "ロッテ", career: ["八戸学院光星高","東北福祉大","三菱重工West"] },
+    { name: "高野脩汰", team: "ロッテ", career: ["出雲商","関西大","日本通運"] },
+    { name: "田中晴也", team: "ロッテ", career: ["日本文理高"] },
+    { name: "坂本光士郎", team: "ロッテ", career: ["如水館高","日本文理大","新日鉄住金広畑"] },
+    { name: "小野郁", team: "ロッテ", career: ["西日本短大付高"] },
+    { name: "奥村頼人", team: "ロッテ", career: ["横浜高"] },
+    { name: "一條力真", team: "ロッテ", career: ["常総学院高","東洋大"] },
+    { name: "冨士隼斗", team: "ロッテ", career: ["大宮東高","平成国際大","日本通運"] },
+    { name: "鈴木昭汰", team: "ロッテ", career: ["常総学院高","法政大"] },
+    { name: "益田直也", team: "ロッテ", career: ["市立和歌山商","関西国際大"] },
+    { name: "木村優人", team: "ロッテ", career: ["霞ヶ浦高"] },
+    { name: "澤田圭佑", team: "ロッテ", career: ["大阪桐蔭高","立教大"] },
+    { name: "中森俊介", team: "ロッテ", career: ["明石商"] },
+    { name: "河村説人", team: "ロッテ", career: ["白樺学園高","星槎道都大"] },
+    { name: "早坂響", team: "ロッテ", career: ["幕張総合高"] },
+    { name: "大聖", team: "ロッテ", career: ["鶴岡東高","太成学院大","ホンダ鈴鹿"] },
+    { name: "坂井遼", team: "ロッテ", career: ["関東第一高"] },
+    { name: "廣池康志郎", team: "ロッテ", career: ["都城農","東海大九州キャンパス"] },
+    { name: "宮﨑颯", team: "ロッテ", career: ["埼玉栄高","東京農業大"] },
+    { name: "吉川悠斗", team: "ロッテ", career: ["浦和麗明高"] },
+    { name: "松川虎生", team: "ロッテ", career: ["市立和歌山高"] },
+    { name: "田村龍弘", team: "ロッテ", career: ["光星学院高"] },
+    { name: "佐藤都志也", team: "ロッテ", career: ["聖光学院高","東洋大"] },
+    { name: "植田将太", team: "ロッテ", career: ["慶応高","慶応大"] },
+    { name: "寺地隆成", team: "ロッテ", career: ["明徳義塾高"] },
+    { name: "岡村了樹", team: "ロッテ", career: ["富島高"] },
+    { name: "池田来翔", team: "ロッテ", career: ["習志野高","国士舘大"] },
+    { name: "友杉篤輝", team: "ロッテ", career: ["立正大淞南高","天理大"] },
+    { name: "安田尚憲", team: "ロッテ", career: ["履正社高"] },
+    { name: "藤岡裕大", team: "ロッテ", career: ["岡山理大付高","亜細亜大","トヨタ自動車"] },
+    { name: "中村奨吾", team: "ロッテ", career: ["天理高","早稲田大"] },
+    { name: "上田希由翔", team: "ロッテ", career: ["愛知産大三河高","明治大"] },
+    { name: "石垣勝海", team: "ロッテ", career: ["酒田南高"] },
+    { name: "宮崎竜成", team: "ロッテ", career: ["創志学園高","立命館大","ヤマハ"] },
+    { name: "立松由宇", team: "ロッテ", career: ["藤代高","立正大","日本生命"] },
+    { name: "櫻井ユウヤ", team: "ロッテ", career: ["昌平高"] },
+    { name: "小川龍成", team: "ロッテ", career: ["前橋育英高","国学院大"] },
+    { name: "茶谷健太", team: "ロッテ", career: ["帝京三高"] },
+    { name: "髙部瑛斗", team: "ロッテ", career: ["東海大甲府高","国士舘大"] },
+    { name: "藤原恭大", team: "ロッテ", career: ["大阪桐蔭高"] },
+    { name: "角中勝也", team: "ロッテ", career: ["日本航空二高","四国・高知"] },
+    { name: "西川史礁", team: "ロッテ", career: ["龍谷大平安高","青山学院大"] },
+    { name: "石川慎吾", team: "ロッテ", career: ["東大阪大柏原高"] },
+    { name: "岡大海", team: "ロッテ", career: ["倉敷商","明治大"] },
+    { name: "井上広大", team: "ロッテ", career: ["履正社高"] },
+    { name: "愛斗", team: "ロッテ", career: ["花咲徳栄高"] },
+    { name: "山口航輝", team: "ロッテ", career: ["明桜高"] },
+    { name: "山本大斗", team: "ロッテ", career: ["開星高"] },
+    { name: "和田康士朗", team: "ロッテ", career: ["小川高","BC・富山"] },
+    { name: "本前郁也", team: "ロッテ", career: ["札幌光星高","北翔大"] },
+    { name: "森遼大朗", team: "ロッテ", career: ["都城商"] },
+    { name: "秋山正雲", team: "ロッテ", career: ["二松学舎大付高"] },
+    { name: "中村亮太", team: "ロッテ", career: ["千葉経大付高","東京農業大北海道オホーツク"] },
+    { name: "永島田輝斗", team: "ロッテ", career: ["立花学園高"] },
+    { name: "中山優人", team: "ロッテ", career: ["水戸啓明高"] },
+    { name: "髙橋快秀", team: "ロッテ", career: ["多度津高","四国・徳島"] },
+    { name: "茨木佑太", team: "ロッテ", career: ["帝京長岡高"] },
+    { name: "長島幸佑", team: "ロッテ", career: ["佐野日大高","富士大"] },
+    { name: "武内涼太", team: "ロッテ", career: ["星稜高"] },
+    { name: "富山紘之進", team: "ロッテ", career: ["会津北嶺高"] },
+    { name: "金田優太", team: "ロッテ", career: ["浦和学院高"] },
+    { name: "勝又琉偉", team: "ロッテ", career: ["富士宮東高"] },
+    { name: "谷村剛", team: "ロッテ", career: ["和歌山東高"] },
+    { name: "松石信八", team: "ロッテ", career: ["藤蔭高"] },
+    { name: "山﨑剛", team: "ロッテ", career: ["日章学園高","国学院大"] },
+    { name: "杉山諒", team: "ロッテ", career: ["愛知産大三河高","愛知学院大"] },
+    { name: "髙野光海", team: "ロッテ", career: ["池田高","日本海・富山"] },
+    { name: "藤田和樹", team: "ロッテ", career: ["延岡学園高"] },
+    { name: "上田大河", team: "西武", career: ["大商大高","大阪商業大"] },
+    { name: "渡邉勇太朗", team: "西武", career: ["浦和学院高"] },
+    { name: "髙橋光成", team: "西武", career: ["前橋育英高"] },
+    { name: "與座海人", team: "西武", career: ["沖縄尚学高","岐阜経済大"] },
+    { name: "隅田知一郎", team: "西武", career: ["波佐見高","西日本工大"] },
+    { name: "松本航", team: "西武", career: ["明石商","日本体育大"] },
+    { name: "佐藤隼輔", team: "西武", career: ["仙台高","筑波大"] },
+    { name: "岩城颯空", team: "西武", career: ["富山商","中央大"] },
+    { name: "武内夏暉", team: "西武", career: ["八幡南高","国学院大"] },
+    { name: "糸川亮太", team: "西武", career: ["川之江高","立正大","ENEOS"] },
+    { name: "青山美夏人", team: "西武", career: ["横浜隼人高","亜細亜大"] },
+    { name: "甲斐野央", team: "西武", career: ["東洋大姫路高","東洋大"] },
+    { name: "山田陽翔", team: "西武", career: ["近江高"] },
+    { name: "堀越啓太", team: "西武", career: ["花咲徳栄高","東北福祉大"] },
+    { name: "成田晴風", team: "西武", career: ["弘前工"] },
+    { name: "羽田慎之介", team: "西武", career: ["八王子学園八王子高"] },
+    { name: "狩生聖真", team: "西武", career: ["佐伯鶴城高"] },
+    { name: "杉山遙希", team: "西武", career: ["横浜高"] },
+    { name: "篠原響", team: "西武", career: ["福井工大福井高"] },
+    { name: "黒木優太", team: "西武", career: ["橘学苑高","立正大"] },
+    { name: "黒田将矢", team: "西武", career: ["八戸工大一高"] },
+    { name: "中村祐太", team: "西武", career: ["関東第一高"] },
+    { name: "平良海馬", team: "西武", career: ["八重山商工"] },
+    { name: "冨士大和", team: "西武", career: ["大宮東高"] },
+    { name: "豆田泰志", team: "西武", career: ["浦和実"] },
+    { name: "菅井信也", team: "西武", career: ["山本学園高"] },
+    { name: "佐藤爽", team: "西武", career: ["札幌山の手高","星槎道都大"] },
+    { name: "浜屋将太", team: "西武", career: ["樟南高","三菱日立パワーシステムズ"] },
+    { name: "小島大河", team: "西武", career: ["東海大相模高","明治大"] },
+    { name: "古賀悠斗", team: "西武", career: ["福岡大大濠高","中央大"] },
+    { name: "炭谷銀仁朗", team: "西武", career: ["平安高"] },
+    { name: "柘植世那", team: "西武", career: ["高崎健康福祉大高崎高","ホンダ鈴鹿"] },
+    { name: "牧野翔矢", team: "西武", career: ["遊学館高"] },
+    { name: "龍山暖", team: "西武", career: ["エナジックスポーツ高"] },
+    { name: "仲田慶介", team: "西武", career: ["福岡大大濠高","福岡大"] },
+    { name: "児玉亮涼", team: "西武", career: ["文徳高","九州産業大","大阪ガス"] },
+    { name: "齋藤大翔", team: "西武", career: ["石川・金沢高"] },
+    { name: "石井一成", team: "西武", career: ["作新学院高","早稲田大"] },
+    { name: "外崎修汰", team: "西武", career: ["弘前実","富士大"] },
+    { name: "源田壮亮", team: "西武", career: ["大分商","愛知学院大","トヨタ自動車"] },
+    { name: "山村崇嘉", team: "西武", career: ["東海大相模高"] },
+    { name: "佐藤太陽", team: "西武", career: ["浜松商","神奈川大"] },
+    { name: "平沢大河", team: "西武", career: ["仙台育英高"] },
+    { name: "髙松渡", team: "西武", career: ["滝川二高"] },
+    { name: "横田蒼和", team: "西武", career: ["山村学園高"] },
+    { name: "中村剛也", team: "西武", career: ["大阪桐蔭高"] },
+    { name: "滝澤夏央", team: "西武", career: ["関根学園高"] },
+    { name: "村田怜音", team: "西武", career: ["相可高","皇学館大"] },
+    { name: "栗山巧", team: "西武", career: ["育英高"] },
+    { name: "桑原将志", team: "西武", career: ["福知山成美高"] },
+    { name: "渡部聖弥", team: "西武", career: ["広陵高","大阪商業大"] },
+    { name: "蛭間拓哉", team: "西武", career: ["浦和学院高","早稲田大"] },
+    { name: "茶野篤政", team: "西武", career: ["中京学院大中京高","名古屋商科大","四国・徳島"] },
+    { name: "古川雄大", team: "西武", career: ["佐伯鶴城高"] },
+    { name: "秋山俊", team: "西武", career: ["仙台育英高","中京大"] },
+    { name: "林冠臣", team: "西武", career: ["日南学園高","日本経済大"] },
+    { name: "西川愛也", team: "西武", career: ["花咲徳栄高"] },
+    { name: "仲三優太", team: "西武", career: ["大阪桐蔭高"] },
+    { name: "長谷川信哉", team: "西武", career: ["敦賀気比高"] },
+    { name: "川田悠慎", team: "西武", career: ["高知高","京都産業大","四国銀行"] },
+    { name: "岸潤一郎", team: "西武", career: ["明徳義塾高","四国・徳島"] },
+    { name: "上間永遠", team: "西武", career: ["柳ヶ浦高","四国・徳島"] },
+    { name: "佐々木健", team: "西武", career: ["木造高","富士大","NTT東日本"] },
+    { name: "宮澤太成", team: "西武", career: ["長野高","北海道大","四国・徳島"] },
+    { name: "斎藤佳紳", team: "西武", career: ["近大泉州高","四国・徳島"] },
+    { name: "三浦大輝", team: "西武", career: ["時習館高","中京大"] },
+    { name: "濱岡蒼太", team: "西武", career: ["川和高"] },
+    { name: "シンクレア", team: "西武", career: ["ジョンオリバー高","コチス短大","メアリー大","四国・徳島"] },
+    { name: "森脇亮介", team: "西武", career: ["塔南高","日本大","セガサミー"] },
+    { name: "平口寛人", team: "西武", career: ["愛工大名電高","日本経済大"] },
+    { name: "川下将勲", team: "西武", career: ["函館大有斗高"] },
+    { name: "木瀬翔太", team: "西武", career: ["北嵯峨高"] },
+    { name: "正木悠馬", team: "西武", career: ["レドモンド高","上智大"] },
+    { name: "高橋礼", team: "西武", career: ["専大松戸高","専修大"] },
+    { name: "野田海人", team: "西武", career: ["九州国際大付高"] },
+    { name: "野村大樹", team: "西武", career: ["早稲田実"] },
+    { name: "是澤涼輔", team: "西武", career: ["高崎健康福祉大高崎高","法政大"] },
+    { name: "新井唯斗", team: "西武", career: ["八王子学園八王子高"] },
+    { name: "今岡拓夢", team: "西武", career: ["神村学園高"] },
+    { name: "古賀輝希", team: "西武", career: ["佐賀商","日本経済大","千曲川硬式野球クラブ"] },
+    { name: "谷口朝陽", team: "西武", career: ["広陵高","四国・徳島"] },
+    { name: "金子功児", team: "西武", career: ["光明相模原高","BC・埼玉"] },
+    { name: "福尾遥真", team: "西武", career: ["学法石川高"] },
+    { name: "奥村光一", team: "西武", career: ["東海大静岡翔洋高","東海大","BC・群馬"] },
+    { name: "ラマル", team: "西武", career: ["大阪桐蔭高"] },
+    { name: "安藤銀杜", team: "西武", career: ["享栄高","城西国際大","四国・徳島"] },
+    { name: "澤田遥斗", team: "西武", career: ["京都国際高"] },
+    { name: "オケム", team: "西武", career: ["旭川志峯高"] },
+    { name: "山下舜平大", team: "オリックス", career: ["福岡大大濠高"] },
+    { name: "東晃平", team: "オリックス", career: ["神戸弘陵高"] },
+    { name: "寺西成騎", team: "オリックス", career: ["星稜高","日本体育大"] },
+    { name: "椋木蓮", team: "オリックス", career: ["高川学園高","東北福祉大"] },
+    { name: "平野佳寿", team: "オリックス", career: ["鳥羽高","京都産業大"] },
+    { name: "曽谷龍平", team: "オリックス", career: ["明桜高","白鴎大"] },
+    { name: "宮城大弥", team: "オリックス", career: ["興南高"] },
+    { name: "山岡泰輔", team: "オリックス", career: ["瀬戸内高","東京ガス"] },
+    { name: "阿部翔太", team: "オリックス", career: ["酒田南高","成美大","日本生命"] },
+    { name: "山﨑颯一郎", team: "オリックス", career: ["敦賀気比高"] },
+    { name: "九里亜蓮", team: "オリックス", career: ["岡山理大付高","亜細亜大"] },
+    { name: "吉田輝星", team: "オリックス", career: ["金足農"] },
+    { name: "齋藤響介", team: "オリックス", career: ["盛岡中央高"] },
+    { name: "富山凌雅", team: "オリックス", career: ["九州国際大付高","トヨタ自動車"] },
+    { name: "田嶋大樹", team: "オリックス", career: ["佐野日大高","JR東日本"] },
+    { name: "藤川敦也", team: "オリックス", career: ["延岡学園高"] },
+    { name: "古田島成龍", team: "オリックス", career: ["取手松陽高","中央学院大","日本通運"] },
+    { name: "森陽樹", team: "オリックス", career: ["大阪桐蔭高"] },
+    { name: "岩嵜翔", team: "オリックス", career: ["市立船橋高"] },
+    { name: "佐藤龍月", team: "オリックス", career: ["高崎健康福祉大高崎高"] },
+    { name: "髙谷舟", team: "オリックス", career: ["札幌日大高","北海学園大"] },
+    { name: "山口廉王", team: "オリックス", career: ["仙台育英高"] },
+    { name: "東松快征", team: "オリックス", career: ["享栄高"] },
+    { name: "片山楽生", team: "オリックス", career: ["白樺学園高","NTT東日本"] },
+    { name: "横山楓", team: "オリックス", career: ["宮崎学園高","国学院大","セガサミー"] },
+    { name: "山田修義", team: "オリックス", career: ["敦賀気比高"] },
+    { name: "宮國凌空", team: "オリックス", career: ["東邦高"] },
+    { name: "博志", team: "オリックス", career: ["磐田東高","ヤマハ"] },
+    { name: "入山海斗", team: "オリックス", career: ["日高高中津分校","東北福祉大"] },
+    { name: "佐藤一磨", team: "オリックス", career: ["横浜隼人高"] },
+    { name: "川瀬堅斗", team: "オリックス", career: ["大分商"] },
+    { name: "才木海翔", team: "オリックス", career: ["北海道栄高","大阪経済大"] },
+    { name: "髙島泰都", team: "オリックス", career: ["滝川西高","明治大","王子"] },
+    { name: "権田琉成", team: "オリックス", career: ["上田西高","明星大","TDK"] },
+    { name: "若月健矢", team: "オリックス", career: ["花咲徳栄高"] },
+    { name: "森友哉", team: "オリックス", career: ["大阪桐蔭高"] },
+    { name: "福永奨", team: "オリックス", career: ["横浜高","国学院大"] },
+    { name: "石川亮", team: "オリックス", career: ["帝京高"] },
+    { name: "頓宮裕真", team: "オリックス", career: ["岡山理大付高","亜細亜大"] },
+    { name: "山中稜真", team: "オリックス", career: ["木更津総合高","青山学院大","三菱重工East"] },
+    { name: "野上士耀", team: "オリックス", career: ["明秀学園日立高"] },
+    { name: "堀柊那", team: "オリックス", career: ["報徳学園高"] },
+    { name: "太田椋", team: "オリックス", career: ["天理高"] },
+    { name: "西野真弘", team: "オリックス", career: ["東海大浦安高","国際武道大","JR東日本"] },
+    { name: "宗佑磨", team: "オリックス", career: ["横浜隼人高"] },
+    { name: "野口智哉", team: "オリックス", career: ["鳴門渦潮高","関西大"] },
+    { name: "大城滉二", team: "オリックス", career: ["興南高","立教大"] },
+    { name: "紅林弘太郎", team: "オリックス", career: ["駿河総合高"] },
+    { name: "内藤鵬", team: "オリックス", career: ["日本航空石川高"] },
+    { name: "廣岡大志", team: "オリックス", career: ["智弁学園高"] },
+    { name: "横山聖哉", team: "オリックス", career: ["上田西高"] },
+    { name: "宜保翔", team: "オリックス", career: ["KBC学園未来高沖縄"] },
+    { name: "中川圭太", team: "オリックス", career: ["PL学園高","東洋大"] },
+    { name: "渡部遼人", team: "オリックス", career: ["桐光学園高","慶応大"] },
+    { name: "西川龍馬", team: "オリックス", career: ["敦賀気比高","王子"] },
+    { name: "麦谷祐介", team: "オリックス", career: ["大崎中央高","富士大"] },
+    { name: "杉澤龍", team: "オリックス", career: ["東北高","東北福祉大"] },
+    { name: "来田涼斗", team: "オリックス", career: ["明石商"] },
+    { name: "池田陵真", team: "オリックス", career: ["大阪桐蔭高"] },
+    { name: "窪田洋祐", team: "オリックス", career: ["札幌日大高"] },
+    { name: "平沼翔太", team: "オリックス", career: ["敦賀気比高"] },
+    { name: "杉本裕太郎", team: "オリックス", career: ["徳島商","青山学院大","JR西日本"] },
+    { name: "マシュー", team: "オリックス", career: ["国学院栃木高","国学院大","日本海・富山"] },
+    { name: "渡邉一生", team: "オリックス", career: ["日本航空高","仙台大"] },
+    { name: "寿賀弘都", team: "オリックス", career: ["英明高"] },
+    { name: "芦田丈飛", team: "オリックス", career: ["千葉英和高","国士舘大","オールフロンティア","BC・埼玉"] },
+    { name: "上原堆我", team: "オリックス", career: ["花咲徳栄高"] },
+    { name: "乾健斗", team: "オリックス", career: ["霞ヶ浦高"] },
+    { name: "小木田敦也", team: "オリックス", career: ["角館高","TDK"] },
+    { name: "宇田川優希", team: "オリックス", career: ["八潮南高","仙台大"] },
+    { name: "本田仁海", team: "オリックス", career: ["星槎国際湘南高"] },
+    { name: "前佑囲斗", team: "オリックス", career: ["津田学園高"] },
+    { name: "東山玲士", team: "オリックス", career: ["丸亀高","同志社大","ENEOS"] },
+    { name: "河内康介", team: "オリックス", career: ["聖カタリナ学園高"] },
+    { name: "村上喬一朗", team: "オリックス", career: ["東福岡高","法政大"] },
+    { name: "田島光祐", team: "オリックス", career: ["龍谷大平安高","BC・信濃"] },
+    { name: "中西創大", team: "オリックス", career: ["日星高"] },
+    { name: "河野聡太", team: "オリックス", career: ["九州産大九州産高","西日本工大","四国・愛媛"] },
+    { name: "今坂幸暉", team: "オリックス", career: ["大阪学院大高"] },
+    { name: "清水武蔵", team: "オリックス", career: ["国士舘高","BC・栃木"] },
+    { name: "大里昂生", team: "オリックス", career: ["盛岡大付高","東北福祉大"] },
+    { name: "遠藤成", team: "オリックス", career: ["東海大相模高"] },
+    { name: "香月一也", team: "オリックス", career: ["大阪桐蔭高"] },
+    { name: "三方陽登", team: "オリックス", career: ["創志学園高","駒沢大","BC・栃木"] },
+    { name: "寺本聖一", team: "オリックス", career: ["広島商","広島経済大"] },
+    { name: "元謙太", team: "オリックス", career: ["岐阜・中京高"] }
+];
+
+// 互換性維持のためのヘルパー（一応オブジェクト変換に対応させます）
+const normalizedPlayerDatabase = playerDatabase.map(p => {
+    let careerArray = [];
+    if (p.career) {
+        careerArray = p.career;
+    } else {
+        if (p["経歴1"]) careerArray.push(p["経歴1"]);
+        if (p["経歴2"]) careerArray.push(p["経歴2"]);
+        if (p["経歴3"]) careerArray.push(p["経歴3"]);
+        if (p["経歴4"]) careerArray.push(p["経歴4"]);
+    }
+    return {
+        name: p.選手名 || p.name,
+        team: p.team,
+        career: careerArray
+    };
+});
+
+let quizList = [];
+let currentQuestionIndex = 0;
+let score = 0;
+let combo = 0;
+let gameState = "TOP"; 
+let selectedMode = "ALL"; 
+
+function showTopScreen() {
+    gameState = "TOP";
+    const gameBox = document.getElementById("game-box");
+    gameBox.className = "quiz-container";
+    
+    gameBox.innerHTML = `
+        <div class="title-sub">BASEBALL PLAYER</div>
+        <div class="title-main">CAREER QUIZ</div>
+        
+        <div class="game-description">
+            <p style="margin: 0 0 8px 0; font-weight: bold; color: #38bdf8; text-align: center;">■ HOW TO PLAY</p>
+            <ul>
+                <li>アマチュア時代のキャリアから現役NPB選手の名前を答えてください。</li>
+                <li>名字だけでもOKです。</li>
+                <li style="color: #64748b; font-size: 12px; list-style-type: '※ ';">ソース元：<a href="https://npb.jp/" target="_blank" style="color: #64748b; text-decoration: underline;">NPB公式サイト</a>（2026年5月30日現在）</li>
+            </ul>
+        </div>
+        <div class="mode-selection">
+
+        <div class="mode-selection">
+            <label style="font-weight: bold; color: #94a3b8;">出題モードを選択してください：</label>
+            <select id="mode-select" class="cyber-select" onchange="updateMode(this.value)">
+                <option value="ALL">★ 全球団から闇鍋出題</option>
+                <optgroup label="セントラル・リーグ">
+                    <option value="巨人">読売ジャイアンツ</option>
+                    <option value="阪神">阪神タイガース</option>
+                    <option value="広島">広島東洋カープ</option>
+                    <option value="DeNA">横浜DeNAベイスターズ</option>
+                    <option value="ヤクルト">東京ヤクルトスワローズ</option>
+                    <option value="中日">中日ドラゴンズ</option>
+                </optgroup>
+                <optgroup label="パシフィック・リーグ">
+                    <option value="ソフトバンク">福岡ソフトバンクホークス</option>
+                    <option value="日本ハム">北海道日本ハムファイターズ</option>
+                    <option value="オリックス">オリックス・バファローズ</option>
+                    <option value="ロッテ">千葉ロッテマリーンズ</option>
+                    <option value="楽天">東北楽天ゴールデンイーグルス</option>
+                    <option value="西武">埼玉西武ライオンズ</option>
+                </optgroup>
+            </select>
+        </div>
+        <br>
+        <button class="start-btn" id="start-btn" onclick="initGame()">START</button>
+    `;
+    document.getElementById("start-btn").focus();
+}
+
+function updateMode(val) {
+    selectedMode = val;
+    document.getElementById("start-btn").focus();
+}
+
+function initGame() {
+    let pool = [];
+    if (selectedMode === "ALL") {
+        pool = [...normalizedPlayerDatabase];
+    } else {
+        pool = normalizedPlayerDatabase.filter(p => p.team === selectedMode);
+    }
+
+    quizList = [];
+    const maxQuestions = Math.min(10, pool.length);
+
+    if (maxQuestions === 0) {
+        alert("まだ【" + selectedMode + "】の選手データが登録されていません！");
+        return;
+    }
+
+    for (let i = 0; i < maxQuestions; i++) {
+        const randomIndex = Math.floor(Math.random() * pool.length);
+        quizList.push(pool.splice(randomIndex, 1)[0]);
+    }
+
+    currentQuestionIndex = 0;
+    score = 0;
+    combo = 0;
+    showQuestion();
+}
+
+function showQuestion() {
+    gameState = "PLAYING";
+    const gameBox = document.getElementById("game-box");
+    gameBox.className = "quiz-container";
+    
+    const currentQuiz = quizList[currentQuestionIndex];
+    const cleanCareer = currentQuiz.career.filter(c => c && c.trim() !== "");
+    const careerText = cleanCareer.join(" ～ ");
+
+    const comboHTML = combo > 0 ? `<div class="combo-badge">🔥 ${combo} COMBO!</div><br>` : "";
+    const modeLabel = selectedMode === "ALL" ? "全球団闇鍋" : `${selectedMode}縛り`;
+
+    gameBox.innerHTML = `
+        <h2>[${modeLabel}] QUESTION ${currentQuestionIndex + 1} / ${quizList.length}</h2>
+        ${comboHTML}
+        <h1>誰？</h1>
+        <div class="career-box">${careerText}</div>
+
+        <div id="interaction-area">
+            <div class="input-area">
+                <input type="text" id="name-input" placeholder="選手名を入力してください" autocomplete="off">
+                <button onclick="checkAnswer()">回答</button>
+                <button onclick="giveUp()" class="giveup-btn" title="Escキーでもギブアップできます">わかりません</button>
+                <button onclick="showTopScreen()" class="back-top-btn">タイトルへ戻る</button>
+                </div>
+        </div>
+        <div id="result-message"></div>
+    `;
+    document.getElementById("name-input").focus();
+}
+
+function checkAnswer() {
+    if (document.getElementById("interaction-area").innerHTML === "") return;
+    
+    let inputName = document.getElementById("name-input").value.trim();
+    const resultMsg = document.getElementById("result-message");
+    const interactionArea = document.getElementById("interaction-area");
+    const gameBox = document.getElementById("game-box");
+    const currentQuiz = quizList[currentQuestionIndex];
+
+    if (!inputName) {
+        alert("名前を入力してください。");
+        return;
+    }
+
+    interactionArea.innerHTML = "";
+    inputName = inputName.replace(/\s+/g, "");
+
+    function normalizeName(str) {
+        return str
+            .replace(/\s+/g, "")
+            .replace(/髙/g, "高")
+            .replace(/﨑/g, "崎")
+            .replace(/[齋齋齊]/g, "斎")
+            .replace(/[斉齊]/g, "斎");
+    }
+
+    const normalizedInput = normalizeName(inputName);
+
+    // 入力名に一致する選手をデータベース全体から抽出
+    const matchingPlayers = normalizedPlayerDatabase.filter(p => {
+        const normalizedDbName = normalizeName(p.name);
+        return normalizedDbName === normalizedInput || normalizedDbName.startsWith(normalizedInput);
+    });
+
+    // お題の経歴を満たしている「すべての正解選手」を抽出
+    const allCorrectPlayers = normalizedPlayerDatabase.filter(p => {
+        return currentQuiz.career.every(c => p.career.includes(c));
+    });
+
+    gameBox.classList.add(`bg-${currentQuiz.team}`);
+
+    const correctPlayersListHTML = allCorrectPlayers.map(p => `<li><b>【${p.team}】${p.name}</b> 選手</li>`).join("");
+    const answerInfoHTML = `<div class="other-answers"><p>💡 <b>この経歴の該当選手（計 ${allCorrectPlayers.length} 名）:</b></p><ul>${correctPlayersListHTML}</ul></div>`;
+
+    // ★【新仕様】現在の出題モードに応じて正誤判定を分岐させる絶対防衛ロジック
+    let playerSelectedCorrect = null;
+
+    if (selectedMode === "ALL") {
+        // 全球団モードなら、経歴さえ合っていればどの球団の選手を答えても大正解
+        playerSelectedCorrect = matchingPlayers.find(p => {
+            return currentQuiz.career.every(c => p.career.includes(c));
+        });
+    } else {
+        // 球団縛りモードなら、「経歴が合っている」かつ「いま縛っている球団の選手である」ことの両方が絶対条件
+        playerSelectedCorrect = matchingPlayers.find(p => {
+            return p.team === selectedMode && currentQuiz.career.every(c => p.career.includes(c));
+        });
+    }
+
+    if (playerSelectedCorrect) {
+        combo++;
+        resultMsg.innerHTML = `<span style="color:#4ade80; font-size:24px;">ナイスバッティング！正解です！</span><br><br>あなたの答えた <b>【${playerSelectedCorrect.team}】${playerSelectedCorrect.name}</b> 選手で大正解です！<br>${answerInfoHTML}`;
+        score++;
+    } else {
+        combo = 0;
+        // 縛り球団以外の選手を答えて弾かれた場合の、マニア向けのちょっと意地悪なツッコミメッセージ演出
+        let failReason = "三振！不適合です！";
+        const dynamicWrongPlayer = matchingPlayers.find(p => currentQuiz.career.every(c => p.career.includes(c)));
+        
+        if (selectedMode !== "ALL" && dynamicWrongPlayer && dynamicWrongPlayer.team !== selectedMode) {
+            failReason = `<span style="color:#f87171; font-size:22px;">球団不適合！</span><br>確かにその経歴の選手は存在しますが、今は<b>【${selectedMode}】縛りモード</b>です！`;
+        }
+        
+        resultMsg.innerHTML = `${failReason}<br><br>${answerInfoHTML}`;
+    }
+
+    showNextButton();
+}
+
+function giveUp() {
+    if (document.getElementById("interaction-area").innerHTML === "") return;
+    
+    const resultMsg = document.getElementById("result-message");
+    const interactionArea = document.getElementById("interaction-area");
+    const gameBox = document.getElementById("game-box");
+    const currentQuiz = quizList[currentQuestionIndex];
+
+    interactionArea.innerHTML = "";
+    combo = 0;
+
+    gameBox.classList.add(`bg-${currentQuiz.team}`);
+
+    const allCorrectPlayers = normalizedPlayerDatabase.filter(p => {
+        return currentQuiz.career.every(c => p.career.includes(c));
+    });
+    const correctPlayersListHTML = allCorrectPlayers.map(p => `<li><b>【${p.team}】${p.name}</b> 選手</li>`).join("");
+    const answerInfoHTML = `<div class="other-answers"><p>💡 <b>この経歴の該当選手（計 ${allCorrectPlayers.length} 名）:</b></p><ul>${correctPlayersListHTML}</ul></div>`;
+
+    resultMsg.innerHTML = `<span style="color:#94a3b8; font-size:24px;">見送り三振！</span><br><br>${answerInfoHTML}`;
+
+    showNextButton();
+}
+
+function showNextButton() {
+    const gameBox = document.getElementById("game-box");
+    const isLast = (currentQuestionIndex === quizList.length - 1);
+    const btnText = isLast ? "結果発表へ (Enter)" : "次の問題へ (Enter)";
+    const action = isLast ? "showResult()" : "nextQuestion()";
+
+    const backBtn = gameBox.querySelector('.back-top-btn');
+    if(backBtn) backBtn.style.display = 'none';
+
+    gameBox.innerHTML += `<button id="next-action-btn" class="next-btn" onclick="${action}">${btnText}</button>`;
+    document.getElementById("next-action-btn").focus();
+}
+
+function nextQuestion() {
+    currentQuestionIndex++;
+    showQuestion();
+}
+
+function showResult() {
+    gameState = "RESULT";
+    const gameBox = document.getElementById("game-box");
+    const text = `プロ野球選手 経歴クイズで【${score}問 / ${quizList.length}問】正解しました！\n#プロ野球選手経歴クイズ\n`;
+    const encodedText = encodeURIComponent(text);
+    
+    gameBox.innerHTML = `
+        <h1>GAME OVER</h1>
+        <div class="score-board">TOTAL SCORE: ${score} / ${quizList.length} 点</div>
+        <br>
+        <a class="share-btn" href="https://twitter.com/share?text=${encodedText}" target="_blank">結果をXでシェアする</a>
+        <br><br>
+        <button id="restart-btn" class="next-btn" onclick="showTopScreen()" style="background-color:#475569;">タイトルに戻る (Enter)</button>
+    `;
+    document.getElementById("restart-btn").focus();
+}
+
+window.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        
+        if (gameState === "TOP") {
+            initGame();
+        } else if (gameState === "PLAYING") {
+            const inputArea = document.getElementById("interaction-area");
+            if (inputArea && inputArea.innerHTML !== "") {
+                checkAnswer();
+            } else {
+                const nextBtn = document.getElementById("next-action-btn");
+                if (nextBtn) nextBtn.click();
+            }
+        } else if (gameState === "RESULT") {
+            const restartBtn = document.getElementById("restart-btn");
+            if (restartBtn) restartBtn.click();
+        }
+    }
+    
+    if (event.key === "Escape" && gameState === "PLAYING") {
+        const inputArea = document.getElementById("interaction-area");
+        if (inputArea && inputArea.innerHTML !== "") {
+            event.preventDefault();
+            giveUp();
+        }
+    }
+});
+
+window.onload = showTopScreen;
+</script>
+
+</body>
+</html>
